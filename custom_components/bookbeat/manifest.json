@@ -1,11 +1,14 @@
 {
   "domain": "bookbeat",
   "name": "BookBeat",
-  "codeowners": [],
+  "categories": ["media_entertainment"],
+  "codeowners": ["@Xrlwyzz"],
   "config_flow": true,
+  "connectivity": ["cloud"],
   "documentation": "https://github.com/Xrlwyzz/ha-bookbeat",
   "integration_type": "service",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Xrlwyzz/ha-bookbeat/issues",
   "requirements": [],
-  "version": "1.1.1"
+  "version": "1.1.2"
 }

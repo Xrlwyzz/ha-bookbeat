@@ -1,8 +1,26 @@
 # BookBeat für Home Assistant
 
+[![Validierung](https://github.com/Xrlwyzz/ha-bookbeat/actions/workflows/validate.yml/badge.svg)](https://github.com/Xrlwyzz/ha-bookbeat/actions/workflows/validate.yml)
+[![Release](https://img.shields.io/github/v/release/Xrlwyzz/ha-bookbeat)](https://github.com/Xrlwyzz/ha-bookbeat/releases/latest)
+
 Inoffizielle Integration für die deutsche [BookBeat-Kontoseite](https://www.bookbeat.com/de/account/consumption). Sie liest das gemeinsame Konto und alle Profile. Sie löst keine Benachrichtigungen aus und ändert weder Vertrag noch Wiedergabe. Änderungen an der Website können Anpassungen erfordern.
 
-## Einrichtung und Update
+## Installation über Marketplace oder HACS
+
+[![BookBeat in Home Assistant öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Xrlwyzz&repository=ha-bookbeat&category=integration)
+
+Voraussetzungen sind Home Assistant ab 2026.3 und ein deutsches BookBeat-Konto mit E-Mail-Adresse und Passwort. Getestet mit Home Assistant Core 2026.12.4. Die Integration benötigt eine Internetverbindung.
+
+Öffne den Installationslink oben oder füge das Repository selbst hinzu.
+
+1. **Ab Home Assistant 2026.11** unter **Einstellungen → Marketplace → Über Link hinzufügen** die URL `https://github.com/Xrlwyzz/ha-bookbeat` eintragen. Falls nötig, zuerst GitHub verbinden.
+2. **Mit HACS bis Home Assistant 2026.10** stattdessen [BookBeat in HACS öffnen](https://my.home-assistant.io/redirect/hacs_repository/?owner=Xrlwyzz&repository=ha-bookbeat&category=integration) oder unter **HACS → ⋮ → Benutzerdefinierte Repositories** dieselbe URL eintragen und **Integration** auswählen.
+3. **BookBeat** öffnen, die neueste stabile Version installieren und Home Assistant Core neu starten.
+4. [BookBeat einrichten](https://my.home-assistant.io/redirect/config_flow_start/?domain=bookbeat) oder unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach **BookBeat** suchen. Einmal mit dem gemeinsamen Konto anmelden. Die Profile erscheinen automatisch.
+
+**Updates** erscheinen nach der Installation über Marketplace oder HACS in Home Assistant. Die angebotene Version installieren und Core neu starten. Wer zuvor manuell installiert hat, sollte zuerst eine Sicherung anlegen und den bestehenden BookBeat-Konfigurationseintrag behalten. Lokale Änderungen am Integrationsordner können beim Wechsel überschrieben werden.
+
+## Manuelle Installation
 
 1. Den Ordner `custom_components/bookbeat` ins Konfigurationsverzeichnis kopieren, sodass `custom_components/bookbeat/manifest.json` dort liegt.
 2. Die Konfiguration prüfen und Home Assistant Core neu starten.
@@ -41,4 +59,10 @@ Die Tests verwenden Beispieldaten und keine echte Anmeldung.
 
 ## Deinstallation
 
-BookBeat-Karten entfernen, den Eintrag unter Geräte & Dienste löschen, den Ordner `custom_components/bookbeat` entfernen und Core neu starten.
+BookBeat-Karten entfernen und den Eintrag unter Geräte & Dienste löschen. Anschließend die Integration über Marketplace oder HACS deinstallieren. Bei einer manuellen Installation stattdessen den Ordner `custom_components/bookbeat` entfernen. Zum Abschluss Core neu starten.
+
+## Support und Lizenz
+
+Fehler können über [GitHub Issues](https://github.com/Xrlwyzz/ha-bookbeat/issues) gemeldet werden. Keine Passwörter, Sitzungscookies, privaten Profildaten oder unbereinigten Protokolle veröffentlichen.
+
+Dieses unabhängige Community-Projekt steht unter der [MIT-Lizenz](LICENSE). Es wird weder von BookBeat betrieben noch von BookBeat unterstützt.
