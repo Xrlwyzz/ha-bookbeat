@@ -3,7 +3,7 @@ import voluptuous as vol
 
 from homeassistant import config_entries
 from homeassistant.const import CONF_COUNTRY, CONF_EMAIL, CONF_PASSWORD
-from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.aiohttp_client import async_create_clientsession
 from homeassistant.helpers.selector import (
     CountrySelector, CountrySelectorConfig, TextSelector, TextSelectorConfig, TextSelectorType,
 )
@@ -44,8 +44,10 @@ class BookBeatFlow(config_entries.ConfigFlow, domain=DOMAIN):
         country = entry.data.get(CONF_COUNTRY, LEGACY_COUNTRY) if entry else self.hass.config.country
         if user_input is not None:
             country = user_input[CONF_COUNTRY]
-            client = BookBeat(async_get_clientsession(self.hass), country=country)
+            # Each sign-in (including retries and reauth) needs its own cookie jar.
+            session = async_create_clientsession(self.hass, auto_cleanup=False)
             try:
+                client = BookBeat(session, country=country)
                 await client.login(user_input[CONF_EMAIL], user_input[CONF_PASSWORD])
                 readings = await client.read()
             except LoginRequired:
@@ -65,4 +67,7 @@ class BookBeatFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 await self.async_set_unique_id(DOMAIN)
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(title="BookBeat", data=data)
+            finally:
+                # HA owns the connector; closing this session would close it.
+                session.detach()
         return self.async_show_form(step_id=step, data_schema=sign_in_schema(country), errors=errors)
