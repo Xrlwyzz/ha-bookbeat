@@ -1,9 +1,25 @@
 # BookBeat für Home Assistant
 
+[English documentation](README.en.md)
+
 [![Validierung](https://github.com/Xrlwyzz/ha-bookbeat/actions/workflows/validate.yml/badge.svg)](https://github.com/Xrlwyzz/ha-bookbeat/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/Xrlwyzz/ha-bookbeat)](https://github.com/Xrlwyzz/ha-bookbeat/releases/latest)
 
 Inoffizielle Integration für die deutsche [BookBeat-Kontoseite](https://www.bookbeat.com/de/account/consumption). Sie liest das gemeinsame Konto und alle Profile. Sie löst keine Benachrichtigungen aus und ändert weder Vertrag noch Wiedergabe. Änderungen an der Website können Anpassungen erfordern.
+
+## Sprachen und Update auf 1.2
+
+Anmeldung, Fehlermeldungen, Sensornamen, Attribute und Statusmeldungen sind in 18 Sprachen verfügbar. Deutsch, Englisch, Französisch, Spanisch, Italienisch, Niederländisch, Portugiesisch (Portugal und Brasilien), Schwedisch, Dänisch, Norwegisch (Bokmål), Finnisch, Polnisch, Tschechisch, Türkisch, Russisch, Ukrainisch, vereinfachtes Chinesisch und Japanisch sind enthalten. Home Assistant verwendet für gemeinsam genutzte Namen die Systemsprache. BookBeat liefert Tarifnamen, Profilnamen und Buchtitel im Original. Die Anmeldung setzt weiterhin ein deutsches Konto voraus.
+
+Bestehende Entitäts-IDs und Attributschlüssel bleiben erhalten. Wer Rohwerte in Automationen oder Vorlagen vergleicht, sollte die Bedingungen anpassen.
+
+| Bisher | Ab 1.2 |
+| --- | --- |
+| Aktiv / Keine Verlängerung | `active` / `not_renewing` |
+| Aufgebraucht / Bis Periodenende | `exhausted` / `through_period` |
+| Reichweite als Datum | `JJJJ-MM-TT` |
+
+Für die lokalisierte Anzeige von Statuswerten in Vorlagen eignet sich `state_translated(entity_id)`. Die beiden Dashboard-Beispiele enthalten ihre eigenen Beschriftungen.
 
 ## Installation über Marketplace oder HACS
 
@@ -45,7 +61,7 @@ Der Verbrauchssensor verwendet die HA-Langzeitstatistik mit dem Periodenbeginn a
 
 ## Medienansicht
 
-`medien.example.json` enthält eine einzelne Sections-Ansicht für ein bestehendes Dashboard. Die Beispielnamen und Entitäts-IDs (auch in Markdown) durch die tatsächlichen IDs der beiden Profile ersetzen. Die Ansicht zeigt die gemeinsame Rechnung einmal, die einzelnen Profilwerte und die Langzeitstatistik je Tag und je Kalendermonat. Titel werden nach Dauer sortiert. Die Ansicht benötigt keine externen Karten.
+[Das deutsche Beispiel](medien.example.json) oder [die englische Variante](media.example.json) enthält eine einzelne Sections-Ansicht für ein bestehendes Dashboard. Die Beispielnamen und Entitäts-IDs (auch in Markdown) durch die tatsächlichen IDs der beiden Profile ersetzen. Die Ansicht zeigt die gemeinsame Rechnung einmal, die einzelnen Profilwerte und die Langzeitstatistik je Tag und je Kalendermonat. Titel werden nach Dauer sortiert. Die Ansicht benötigt keine externen Karten.
 
 ## Tests
 

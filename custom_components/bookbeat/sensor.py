@@ -5,6 +5,7 @@ from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, Sen
 from homeassistant.const import PERCENTAGE, UnitOfTime
 from homeassistant.core import callback
 from homeassistant.helpers.entity import DeviceInfo
+from homeassistant.helpers.translation import async_get_translations
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
@@ -24,44 +25,51 @@ def rounded(value):
 def renewal(reading):
     if reading.renewal is None:
         return None
-    return "Aktiv" if reading.renewal else "Keine Verlängerung"
+    return "active" if reading.renewal else "not_renewing"
 
 
-# Display name, icon, class, unit, statistics, value function
+# Keys correspond to entity.sensor in each translation file.
+# Icon, device class, unit, statistics, value function.
 PROFILE = {
-    "remaining": (None, "headphones", DURATION, H, MEAN, lambda r: round(r.profile.remaining / 60, 4)),
-    "used": ("Verbraucht", "clock-check-outline", DURATION, H, SensorStateClass.TOTAL,
+    "remaining": ("headphones", DURATION, H, MEAN, lambda r: round(r.profile.remaining / 60, 4)),
+    "used": ("clock-check-outline", DURATION, H, SensorStateClass.TOTAL,
              lambda r: round(r.profile.used / 60, 4)),
-    "allowance": ("Kontingent", "clock-outline", DURATION, H, None, lambda r: r.profile.allowance / 60),
-    "percent": ("Auslastung", "percent", None, PERCENTAGE, MEAN, lambda r: r.percent),
-    "end": ("Bezahlt bis", "calendar-end", DATE, None, None, lambda r: r.end),
-    "days": ("Resttage", "calendar-clock", DURATION, UnitOfTime.DAYS, None, lambda r: r.days),
-    "average": ("Tagesdurchschnitt", "chart-line", DURATION, MIN, None, lambda r: rounded(r.average)),
-    "budget": ("Tagesbudget", "timer-outline", DURATION, MIN, None, lambda r: rounded(r.budget)),
-    "projection": ("Reichweite", "calendar-range", None, None, None, lambda r: r.projection),
-    "renewal": ("Profilstatus", "account-check-outline", None, None, None, renewal),
-    "books": ("Hörbücher", "bookshelf", None, None, None,
+    "allowance": ("clock-outline", DURATION, H, None, lambda r: r.profile.allowance / 60),
+    "percent": ("percent", None, PERCENTAGE, MEAN, lambda r: r.percent),
+    "end": ("calendar-end", DATE, None, None, lambda r: r.end),
+    "days": ("calendar-clock", DURATION, UnitOfTime.DAYS, None, lambda r: r.days),
+    "average": ("chart-line", DURATION, MIN, None, lambda r: rounded(r.average)),
+    "budget": ("timer-outline", DURATION, MIN, None, lambda r: rounded(r.budget)),
+    "projection": ("calendar-range", None, None, None, lambda r: r.projection),
+    "renewal": ("account-check-outline", SensorDeviceClass.ENUM, None, None, renewal),
+    "books": ("bookshelf", None, None, None,
               lambda r: len(r.books) if r.books is not None else None),
 }
 ACCOUNT = {
-    "tariff": ("Tarif", "ticket-outline", None, None, None, lambda r: r.account.tariff),
-    "status": ("Abostatus", "calendar-sync", None, None, None, lambda r: r.account.status),
-    "payment": ("Nächste Zahlung", "calendar-month", DATE, None, None, lambda r: r.account.payment),
-    "price": ("Rechnungsbetrag", "cash", SensorDeviceClass.MONETARY, "EUR", None, lambda r: r.account.price),
+    "tariff": ("ticket-outline", None, None, None, lambda r: r.account.tariff),
+    "status": ("calendar-sync", SensorDeviceClass.ENUM, None, None, lambda r: r.account.status),
+    "payment": ("calendar-month", DATE, None, None, lambda r: r.account.payment),
+    "price": ("cash", SensorDeviceClass.MONETARY, "EUR", None, lambda r: r.account.price),
 }
 
 
 async def async_setup_entry(hass, entry, async_add_entities):
     coordinator = entry.runtime_data
+    # Device metadata and dynamic attributes are shared by all clients.
+    # Load these labels in the server language with HA's English fallback.
+    strings = await async_get_translations(hass, hass.config.language, "common", [DOMAIN])
+    prefix = f"component.{DOMAIN}.common."
+    labels = {key.removeprefix(prefix): value for key, value in strings.items()
+              if key.startswith(prefix)}
     known = set()
-    async_add_entities([BookBeatSensor(coordinator, None, k, v) for k, v in ACCOUNT.items()])
+    async_add_entities([BookBeatSensor(coordinator, labels, None, k, v) for k, v in ACCOUNT.items()])
 
     @callback
     def discover():
         new = [key for key in coordinator.data if key not in known]
         if new:
             known.update(new)
-            async_add_entities([BookBeatSensor(coordinator, key, k, v)
+            async_add_entities([BookBeatSensor(coordinator, labels, key, k, v)
                                 for key in new for k, v in PROFILE.items()])
 
     discover()
@@ -72,21 +80,27 @@ class BookBeatSensor(CoordinatorEntity, SensorEntity):
     _attr_has_entity_name = True
     _unrecorded_attributes = frozenset({"titel"})
 
-    def __init__(self, coordinator, key, kind, definition):
+    def __init__(self, coordinator, labels, key, kind, definition):
         super().__init__(coordinator)
         self.key = key
         self.kind = kind
-        name, icon, device_class, unit, statistics, self.read = definition
+        self.labels = labels
+        icon, device_class, unit, statistics, self.read = definition
         self._attr_unique_id = f"{key or 'account'}_{kind}"
+        if key:
+            profile_name = coordinator.data[key].profile.name or labels.get("profile", "Profile")
+            device_name = f"BookBeat {profile_name}"
+            model = labels.get("profile", "Profile")
+        else:
+            device_name = labels.get("subscription", "BookBeat subscription")
+            model = labels.get("account", "Account")
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, key or "account")},
-            name=f"BookBeat {coordinator.data[key].profile.name}" if key else "BookBeat Abo",
-            manufacturer="BookBeat", model="Profil" if key else "Konto",
+            name=device_name, manufacturer="BookBeat", model=model,
         )
-        if kind == "remaining":
-            self._attr_translation_key = "remaining"
-        else:
-            self._attr_name = name
+        self._attr_translation_key = kind
+        if device_class == SensorDeviceClass.ENUM:
+            self._attr_options = ["active", "not_renewing"]
         self._attr_icon = f"mdi:{icon}"
         self._attr_device_class = device_class
         self._attr_native_unit_of_measurement = unit
@@ -119,13 +133,18 @@ class BookBeatSensor(CoordinatorEntity, SensorEntity):
         if reading is None:
             return {}
         if self.kind == "books":
-            return {"titel": [{"name": t, "dauer": d} for t, d in reading.books or ()]}
+            # Keep attribute keys stable for existing dashboards and templates.
+            fallback = self.labels.get("audiobook", "Audiobook")
+            return {"titel": [
+                {"name": title or f"{fallback} {index}", "dauer": duration}
+                for index, (title, duration) in enumerate(reading.books or (), 1)
+            ]}
         if self.kind != "remaining":
             return {}
         profile = reading.profile
         hours, minutes = divmod(profile.remaining, 60)
         return {
-            "profil": profile.name,
+            "profil": profile.name or self.labels.get("profile", "Profile"),
             "restzeit": f"{hours} h {minutes:02d} min",
             "restminuten": profile.remaining,
             "kontingent_stunden": profile.allowance / 60,

@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BookBeat にログイン",
+        "description": "ドイツの BookBeat アカウントでログインすると、すべてのプロフィールが追加されます。Home Assistant はセッションを保存し、パスワードを破棄します。",
+        "data": {
+          "email": "メールアドレス",
+          "password": "パスワード"
+        }
+      },
+      "reauth_confirm": {
+        "title": "BookBeat にログイン",
+        "description": "ドイツの BookBeat アカウントでログインすると、すべてのプロフィールが追加されます。Home Assistant はセッションを保存し、パスワードを破棄します。",
+        "data": {
+          "email": "メールアドレス",
+          "password": "パスワード"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "BookBeat にログインできません。メールアドレスとパスワードを確認してください。",
+      "verification": "BookBeat で認証が必要です。同じネットワークから BookBeat のウェブサイトにログインし、もう一度お試しください。",
+      "cannot_connect": "ログインまたは再生時間の取得に失敗しました。BookBeat の「Meine Stunden」ページを確認してください。"
+    },
+    "abort": {
+      "single_instance_allowed": "BookBeat は設定済みです。",
+      "already_configured": "BookBeat は設定済みです。",
+      "reauth_successful": "再ログインしました。",
+      "wrong_account": "このアカウントのプロフィールは一致しません。"
+    }
+  },
+  "common": {
+    "profile": "プロフィール",
+    "account": "アカウント",
+    "subscription": "BookBeat サブスクリプション",
+    "audiobook": "オーディオブック"
+  },
+  "entity": {
+    "sensor": {
+      "remaining": {
+        "name": "残りの再生時間",
+        "state_attributes": {
+          "profil": {
+            "name": "プロフィール"
+          },
+          "restzeit": {
+            "name": "残りの再生時間"
+          },
+          "restminuten": {
+            "name": "残り時間（分）"
+          },
+          "kontingent_stunden": {
+            "name": "プランの時間数"
+          },
+          "verbraucht_minuten": {
+            "name": "使用時間（分）"
+          },
+          "bezahlt_bis": {
+            "name": "支払い済みの期限"
+          },
+          "periodenbeginn": {
+            "name": "期間開始日"
+          }
+        }
+      },
+      "used": {
+        "name": "使用時間"
+      },
+      "allowance": {
+        "name": "再生時間の上限"
+      },
+      "percent": {
+        "name": "使用率"
+      },
+      "end": {
+        "name": "支払い済みの期限"
+      },
+      "days": {
+        "name": "残り日数"
+      },
+      "average": {
+        "name": "1 日の平均使用時間"
+      },
+      "budget": {
+        "name": "1 日あたりの利用可能時間"
+      },
+      "projection": {
+        "name": "使い切る予定日",
+        "state": {
+          "exhausted": "上限に到達",
+          "through_period": "期間終了まで"
+        }
+      },
+      "renewal": {
+        "name": "プロフィールの状態",
+        "state": {
+          "active": "有効",
+          "not_renewing": "更新なし"
+        }
+      },
+      "books": {
+        "name": "オーディオブック数",
+        "state_attributes": {
+          "titel": {
+            "name": "タイトルと再生時間"
+          }
+        }
+      },
+      "tariff": {
+        "name": "プラン"
+      },
+      "status": {
+        "name": "契約状況",
+        "state": {
+          "active": "有効",
+          "not_renewing": "更新なし"
+        }
+      },
+      "payment": {
+        "name": "次回の支払日"
+      },
+      "price": {
+        "name": "支払い金額"
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Вход в BookBeat",
+        "description": "Войдите в немецкую учётную запись BookBeat, чтобы добавить все профили. Home Assistant сохраняет сеанс и удаляет пароль.",
+        "data": {
+          "email": "Электронная почта",
+          "password": "Пароль"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Вход в BookBeat",
+        "description": "Войдите в немецкую учётную запись BookBeat, чтобы добавить все профили. Home Assistant сохраняет сеанс и удаляет пароль.",
+        "data": {
+          "email": "Электронная почта",
+          "password": "Пароль"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "BookBeat отклонил вход. Проверьте адрес электронной почты и пароль.",
+      "verification": "BookBeat требует подтверждения. Войдите на сайт BookBeat из той же сети и повторите попытку.",
+      "cannot_connect": "Не удалось войти или загрузить время прослушивания. Проверьте страницу «Meine Stunden» на сайте BookBeat."
+    },
+    "abort": {
+      "single_instance_allowed": "BookBeat уже настроен.",
+      "already_configured": "BookBeat уже настроен.",
+      "reauth_successful": "Вход выполнен повторно.",
+      "wrong_account": "У этой учётной записи другие профили."
+    }
+  },
+  "common": {
+    "profile": "Профиль",
+    "account": "Учётная запись",
+    "subscription": "Подписка BookBeat",
+    "audiobook": "Аудиокнига"
+  },
+  "entity": {
+    "sensor": {
+      "remaining": {
+        "name": "Осталось времени прослушивания",
+        "state_attributes": {
+          "profil": {
+            "name": "Профиль"
+          },
+          "restzeit": {
+            "name": "Осталось времени прослушивания"
+          },
+          "restminuten": {
+            "name": "Осталось минут"
+          },
+          "kontingent_stunden": {
+            "name": "Часов по тарифу"
+          },
+          "verbraucht_minuten": {
+            "name": "Использовано минут"
+          },
+          "bezahlt_bis": {
+            "name": "Оплачено до"
+          },
+          "periodenbeginn": {
+            "name": "Начало периода"
+          }
+        }
+      },
+      "used": {
+        "name": "Использовано времени"
+      },
+      "allowance": {
+        "name": "Лимит прослушивания"
+      },
+      "percent": {
+        "name": "Доля использованного времени"
+      },
+      "end": {
+        "name": "Оплачено до"
+      },
+      "days": {
+        "name": "Осталось дней"
+      },
+      "average": {
+        "name": "В среднем за день"
+      },
+      "budget": {
+        "name": "Доступно в день"
+      },
+      "projection": {
+        "name": "Когда закончится время",
+        "state": {
+          "exhausted": "Время закончилось",
+          "through_period": "До конца периода"
+        }
+      },
+      "renewal": {
+        "name": "Статус профиля",
+        "state": {
+          "active": "Активен",
+          "not_renewing": "Без продления"
+        }
+      },
+      "books": {
+        "name": "Аудиокниги",
+        "state_attributes": {
+          "titel": {
+            "name": "Названия и время прослушивания"
+          }
+        }
+      },
+      "tariff": {
+        "name": "Тариф"
+      },
+      "status": {
+        "name": "Статус подписки",
+        "state": {
+          "active": "Активна",
+          "not_renewing": "Без продления"
+        }
+      },
+      "payment": {
+        "name": "Следующий платёж"
+      },
+      "price": {
+        "name": "Сумма платежа"
+      }
+    }
+  }
+}

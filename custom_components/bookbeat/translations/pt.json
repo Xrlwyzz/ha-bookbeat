@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Iniciar sessão no BookBeat",
+        "description": "Inicie sessão com a sua conta alemã do BookBeat para adicionar todos os perfis. O Home Assistant guarda a sessão e descarta a palavra-passe.",
+        "data": {
+          "email": "E-mail",
+          "password": "Palavra-passe"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Iniciar sessão no BookBeat",
+        "description": "Inicie sessão com a sua conta alemã do BookBeat para adicionar todos os perfis. O Home Assistant guarda a sessão e descarta a palavra-passe.",
+        "data": {
+          "email": "E-mail",
+          "password": "Palavra-passe"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "O BookBeat recusou o início de sessão. Verifique o e-mail e a palavra-passe.",
+      "verification": "O BookBeat requer verificação. Inicie sessão no site do BookBeat a partir da mesma rede e tente novamente.",
+      "cannot_connect": "Não foi possível iniciar sessão ou obter o tempo de audição. Consulte a página «Meine Stunden» no BookBeat."
+    },
+    "abort": {
+      "single_instance_allowed": "O BookBeat já está configurado.",
+      "already_configured": "O BookBeat já está configurado.",
+      "reauth_successful": "Sessão renovada.",
+      "wrong_account": "Esta conta tem perfis diferentes."
+    }
+  },
+  "common": {
+    "profile": "Perfil",
+    "account": "Conta",
+    "subscription": "Subscrição do BookBeat",
+    "audiobook": "Audiolivro"
+  },
+  "entity": {
+    "sensor": {
+      "remaining": {
+        "name": "Tempo de audição restante",
+        "state_attributes": {
+          "profil": {
+            "name": "Perfil"
+          },
+          "restzeit": {
+            "name": "Tempo de audição restante"
+          },
+          "restminuten": {
+            "name": "Minutos restantes"
+          },
+          "kontingent_stunden": {
+            "name": "Horas incluídas"
+          },
+          "verbraucht_minuten": {
+            "name": "Minutos utilizados"
+          },
+          "bezahlt_bis": {
+            "name": "Pago até"
+          },
+          "periodenbeginn": {
+            "name": "Início do período"
+          }
+        }
+      },
+      "used": {
+        "name": "Tempo utilizado"
+      },
+      "allowance": {
+        "name": "Tempo de audição incluído"
+      },
+      "percent": {
+        "name": "Percentagem utilizada"
+      },
+      "end": {
+        "name": "Pago até"
+      },
+      "days": {
+        "name": "Dias restantes"
+      },
+      "average": {
+        "name": "Média diária"
+      },
+      "budget": {
+        "name": "Tempo disponível por dia"
+      },
+      "projection": {
+        "name": "Fim previsto do saldo",
+        "state": {
+          "exhausted": "Esgotado",
+          "through_period": "Até ao fim do período"
+        }
+      },
+      "renewal": {
+        "name": "Estado do perfil",
+        "state": {
+          "active": "Ativo",
+          "not_renewing": "Sem renovação"
+        }
+      },
+      "books": {
+        "name": "Audiolivros",
+        "state_attributes": {
+          "titel": {
+            "name": "Títulos e tempos de audição"
+          }
+        }
+      },
+      "tariff": {
+        "name": "Plano"
+      },
+      "status": {
+        "name": "Estado da subscrição",
+        "state": {
+          "active": "Ativa",
+          "not_renewing": "Sem renovação"
+        }
+      },
+      "payment": {
+        "name": "Próximo pagamento"
+      },
+      "price": {
+        "name": "Montante a pagar"
+      }
+    }
+  }
+}

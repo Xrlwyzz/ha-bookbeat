@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Přihlásit se k BookBeat",
+        "description": "Přihlaste se pomocí německého účtu BookBeat a přidejte všechny profily. Home Assistant uloží relaci a zahodí heslo.",
+        "data": {
+          "email": "E-mail",
+          "password": "Heslo"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Přihlásit se k BookBeat",
+        "description": "Přihlaste se pomocí německého účtu BookBeat a přidejte všechny profily. Home Assistant uloží relaci a zahodí heslo.",
+        "data": {
+          "email": "E-mail",
+          "password": "Heslo"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "BookBeat odmítl přihlášení. Zkontrolujte e-mail a heslo.",
+      "verification": "BookBeat vyžaduje ověření. Přihlaste se na web BookBeat ze stejné sítě a zkuste to znovu.",
+      "cannot_connect": "Přihlášení nebo načtení doby poslechu se nezdařilo. Zkontrolujte stránku „Meine Stunden“ na webu BookBeat."
+    },
+    "abort": {
+      "single_instance_allowed": "BookBeat je již nastaven.",
+      "already_configured": "BookBeat je již nastaven.",
+      "reauth_successful": "Přihlášení bylo obnoveno.",
+      "wrong_account": "Tento účet má jiné profily."
+    }
+  },
+  "common": {
+    "profile": "Profil",
+    "account": "Účet",
+    "subscription": "Předplatné BookBeat",
+    "audiobook": "Audiokniha"
+  },
+  "entity": {
+    "sensor": {
+      "remaining": {
+        "name": "Zbývající doba poslechu",
+        "state_attributes": {
+          "profil": {
+            "name": "Profil"
+          },
+          "restzeit": {
+            "name": "Zbývající doba poslechu"
+          },
+          "restminuten": {
+            "name": "Zbývající minuty"
+          },
+          "kontingent_stunden": {
+            "name": "Hodiny v tarifu"
+          },
+          "verbraucht_minuten": {
+            "name": "Využité minuty"
+          },
+          "bezahlt_bis": {
+            "name": "Zaplaceno do"
+          },
+          "periodenbeginn": {
+            "name": "Začátek období"
+          }
+        }
+      },
+      "used": {
+        "name": "Využitý čas"
+      },
+      "allowance": {
+        "name": "Limit poslechu"
+      },
+      "percent": {
+        "name": "Využití limitu"
+      },
+      "end": {
+        "name": "Zaplaceno do"
+      },
+      "days": {
+        "name": "Zbývající dny"
+      },
+      "average": {
+        "name": "Denní průměr"
+      },
+      "budget": {
+        "name": "Čas na den"
+      },
+      "projection": {
+        "name": "Odhad vyčerpání",
+        "state": {
+          "exhausted": "Vyčerpáno",
+          "through_period": "Do konce období"
+        }
+      },
+      "renewal": {
+        "name": "Stav profilu",
+        "state": {
+          "active": "Aktivní",
+          "not_renewing": "Bez obnovení"
+        }
+      },
+      "books": {
+        "name": "Audioknihy",
+        "state_attributes": {
+          "titel": {
+            "name": "Tituly a doba poslechu"
+          }
+        }
+      },
+      "tariff": {
+        "name": "Tarif"
+      },
+      "status": {
+        "name": "Stav předplatného",
+        "state": {
+          "active": "Aktivní",
+          "not_renewing": "Bez obnovení"
+        }
+      },
+      "payment": {
+        "name": "Další platba"
+      },
+      "price": {
+        "name": "Částka platby"
+      }
+    }
+  }
+}

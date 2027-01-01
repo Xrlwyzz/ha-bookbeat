@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "登录 BookBeat",
+        "description": "使用德国区 BookBeat 账号登录即可添加所有个人资料。Home Assistant 会保存会话并丢弃密码。",
+        "data": {
+          "email": "电子邮箱",
+          "password": "密码"
+        }
+      },
+      "reauth_confirm": {
+        "title": "登录 BookBeat",
+        "description": "使用德国区 BookBeat 账号登录即可添加所有个人资料。Home Assistant 会保存会话并丢弃密码。",
+        "data": {
+          "email": "电子邮箱",
+          "password": "密码"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "BookBeat 拒绝了登录请求。请检查邮箱和密码。",
+      "verification": "BookBeat 要求进行验证。请在同一网络下登录 BookBeat 网站后重试。",
+      "cannot_connect": "无法登录或获取收听时长。请检查 BookBeat 网站的“Meine Stunden”页面。"
+    },
+    "abort": {
+      "single_instance_allowed": "已配置 BookBeat。",
+      "already_configured": "已配置 BookBeat。",
+      "reauth_successful": "已重新登录。",
+      "wrong_account": "此账号的个人资料不匹配。"
+    }
+  },
+  "common": {
+    "profile": "个人资料",
+    "account": "账号",
+    "subscription": "BookBeat 订阅",
+    "audiobook": "有声书"
+  },
+  "entity": {
+    "sensor": {
+      "remaining": {
+        "name": "剩余收听时长",
+        "state_attributes": {
+          "profil": {
+            "name": "个人资料"
+          },
+          "restzeit": {
+            "name": "剩余收听时长"
+          },
+          "restminuten": {
+            "name": "剩余分钟数"
+          },
+          "kontingent_stunden": {
+            "name": "套餐小时数"
+          },
+          "verbraucht_minuten": {
+            "name": "已用分钟数"
+          },
+          "bezahlt_bis": {
+            "name": "已付费至"
+          },
+          "periodenbeginn": {
+            "name": "周期开始日期"
+          }
+        }
+      },
+      "used": {
+        "name": "已用时长"
+      },
+      "allowance": {
+        "name": "收听时长额度"
+      },
+      "percent": {
+        "name": "已用比例"
+      },
+      "end": {
+        "name": "已付费至"
+      },
+      "days": {
+        "name": "剩余天数"
+      },
+      "average": {
+        "name": "日均用量"
+      },
+      "budget": {
+        "name": "每日可用时长"
+      },
+      "projection": {
+        "name": "预计用完时间",
+        "state": {
+          "exhausted": "已用完",
+          "through_period": "可用至本周期结束"
+        }
+      },
+      "renewal": {
+        "name": "个人资料状态",
+        "state": {
+          "active": "有效",
+          "not_renewing": "不再续订"
+        }
+      },
+      "books": {
+        "name": "有声书数量",
+        "state_attributes": {
+          "titel": {
+            "name": "书名和收听时长"
+          }
+        }
+      },
+      "tariff": {
+        "name": "套餐"
+      },
+      "status": {
+        "name": "订阅状态",
+        "state": {
+          "active": "有效",
+          "not_renewing": "不再续订"
+        }
+      },
+      "payment": {
+        "name": "下次付款日期"
+      },
+      "price": {
+        "name": "付款金额"
+      }
+    }
+  }
+}

@@ -3,37 +3,125 @@
     "step": {
       "user": {
         "title": "Sign in to BookBeat",
-        "description": "Sign in once with your German BookBeat account to add all profiles. Home Assistant stores the session and discards your password.",
+        "description": "Sign in with your German BookBeat account to add all profiles. Home Assistant stores the session and discards your password.",
         "data": {
-          "email": "E-Mail",
+          "email": "Email",
           "password": "Password"
         }
       },
       "reauth_confirm": {
         "title": "Sign in to BookBeat",
-        "description": "Sign in once with your German BookBeat account to add all profiles. Home Assistant stores the session and discards your password.",
+        "description": "Sign in with your German BookBeat account to add all profiles. Home Assistant stores the session and discards your password.",
         "data": {
-          "email": "E-Mail",
+          "email": "Email",
           "password": "Password"
         }
       }
     },
     "error": {
-      "invalid_auth": "BookBeat rejected the login.",
-      "verification": "BookBeat requires verification. Sign in on the website from the same network first.",
-      "cannot_connect": "Unable to sign in or load My Hours."
+      "invalid_auth": "BookBeat rejected the sign-in. Check your email and password.",
+      "verification": "BookBeat requires verification. Sign in on the BookBeat website from the same network and try again.",
+      "cannot_connect": "Could not sign in or load listening time. Check the My Hours page on BookBeat."
     },
     "abort": {
-      "single_instance_allowed": "Already set up.",
-      "already_configured": "Already set up.",
+      "single_instance_allowed": "BookBeat is already set up.",
+      "already_configured": "BookBeat is already set up.",
       "reauth_successful": "Signed in again.",
-      "wrong_account": "No matching profiles."
+      "wrong_account": "This account has different profiles."
     }
+  },
+  "common": {
+    "profile": "Profile",
+    "account": "Account",
+    "subscription": "BookBeat subscription",
+    "audiobook": "Audiobook"
   },
   "entity": {
     "sensor": {
       "remaining": {
-        "name": "Remaining listening time"
+        "name": "Remaining listening time",
+        "state_attributes": {
+          "profil": {
+            "name": "Profile"
+          },
+          "restzeit": {
+            "name": "Remaining listening time"
+          },
+          "restminuten": {
+            "name": "Minutes left"
+          },
+          "kontingent_stunden": {
+            "name": "Hours included"
+          },
+          "verbraucht_minuten": {
+            "name": "Minutes used"
+          },
+          "bezahlt_bis": {
+            "name": "Paid through"
+          },
+          "periodenbeginn": {
+            "name": "Period start"
+          }
+        }
+      },
+      "used": {
+        "name": "Time used"
+      },
+      "allowance": {
+        "name": "Listening allowance"
+      },
+      "percent": {
+        "name": "Allowance used"
+      },
+      "end": {
+        "name": "Paid through"
+      },
+      "days": {
+        "name": "Days left"
+      },
+      "average": {
+        "name": "Daily average"
+      },
+      "budget": {
+        "name": "Daily budget"
+      },
+      "projection": {
+        "name": "Estimated end of listening time",
+        "state": {
+          "exhausted": "Used up",
+          "through_period": "Until the end of the period"
+        }
+      },
+      "renewal": {
+        "name": "Profile status",
+        "state": {
+          "active": "Active",
+          "not_renewing": "Not renewing"
+        }
+      },
+      "books": {
+        "name": "Audiobooks",
+        "state_attributes": {
+          "titel": {
+            "name": "Titles and listening times"
+          }
+        }
+      },
+      "tariff": {
+        "name": "Plan"
+      },
+      "status": {
+        "name": "Subscription status",
+        "state": {
+          "active": "Active",
+          "not_renewing": "Not renewing"
+        }
+      },
+      "payment": {
+        "name": "Next payment"
+      },
+      "price": {
+        "name": "Payment amount"
       }
     }
   }

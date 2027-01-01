@@ -2,16 +2,16 @@
   "config": {
     "step": {
       "user": {
-        "title": "BookBeat anmelden",
-        "description": "Melde dich einmal mit eurem deutschen BookBeat-Konto an. Alle Profile werden automatisch erkannt. Home Assistant speichert die Sitzung, aber kein Passwort.",
+        "title": "Bei BookBeat anmelden",
+        "description": "Melde dich mit deinem deutschen BookBeat-Konto an, um alle Profile hinzuzufügen. Home Assistant speichert die Sitzung und verwirft das Passwort.",
         "data": {
           "email": "E-Mail",
           "password": "Passwort"
         }
       },
       "reauth_confirm": {
-        "title": "BookBeat anmelden",
-        "description": "Melde dich einmal mit eurem deutschen BookBeat-Konto an. Alle Profile werden automatisch erkannt. Home Assistant speichert die Sitzung, aber kein Passwort.",
+        "title": "Bei BookBeat anmelden",
+        "description": "Melde dich mit deinem deutschen BookBeat-Konto an, um alle Profile hinzuzufügen. Home Assistant speichert die Sitzung und verwirft das Passwort.",
         "data": {
           "email": "E-Mail",
           "password": "Passwort"
@@ -19,21 +19,109 @@
       }
     },
     "error": {
-      "invalid_auth": "BookBeat hat die Anmeldung abgelehnt. Bitte prüfe E-Mail und Passwort.",
-      "verification": "BookBeat verlangt eine zusätzliche Prüfung. Melde dich auf der BookBeat-Website im selben Netzwerk an und versuche es danach erneut.",
-      "cannot_connect": "Anmeldung oder Stundenabruf fehlgeschlagen. Prüfe, ob „Meine Stunden“ auf der BookBeat-Webseite verfügbar ist."
+      "invalid_auth": "BookBeat hat die Anmeldung abgelehnt. Prüfe E-Mail und Passwort.",
+      "verification": "BookBeat verlangt eine zusätzliche Prüfung. Melde dich auf der BookBeat-Website im selben Netzwerk an und versuche es erneut.",
+      "cannot_connect": "Anmeldung oder Stundenabruf fehlgeschlagen. Prüfe die Seite „Meine Stunden“ bei BookBeat."
     },
     "abort": {
-      "single_instance_allowed": "BookBeat wurde bereits eingerichtet.",
-      "already_configured": "Bereits eingerichtet.",
+      "single_instance_allowed": "BookBeat ist bereits eingerichtet.",
+      "already_configured": "BookBeat ist bereits eingerichtet.",
       "reauth_successful": "Anmeldung erneuert.",
-      "wrong_account": "Das Konto hat andere Profile."
+      "wrong_account": "Dieses Konto hat andere Profile."
     }
+  },
+  "common": {
+    "profile": "Profil",
+    "account": "Konto",
+    "subscription": "BookBeat Abo",
+    "audiobook": "Hörbuch"
   },
   "entity": {
     "sensor": {
       "remaining": {
-        "name": "Verbleibende Hörzeit"
+        "name": "Verbleibende Hörzeit",
+        "state_attributes": {
+          "profil": {
+            "name": "Profil"
+          },
+          "restzeit": {
+            "name": "Verbleibende Hörzeit"
+          },
+          "restminuten": {
+            "name": "Restminuten"
+          },
+          "kontingent_stunden": {
+            "name": "Enthaltene Stunden"
+          },
+          "verbraucht_minuten": {
+            "name": "Verbrauchte Minuten"
+          },
+          "bezahlt_bis": {
+            "name": "Bezahlt bis"
+          },
+          "periodenbeginn": {
+            "name": "Periodenbeginn"
+          }
+        }
+      },
+      "used": {
+        "name": "Verbraucht"
+      },
+      "allowance": {
+        "name": "Kontingent"
+      },
+      "percent": {
+        "name": "Auslastung"
+      },
+      "end": {
+        "name": "Bezahlt bis"
+      },
+      "days": {
+        "name": "Resttage"
+      },
+      "average": {
+        "name": "Tagesdurchschnitt"
+      },
+      "budget": {
+        "name": "Tagesbudget"
+      },
+      "projection": {
+        "name": "Reichweite",
+        "state": {
+          "exhausted": "Aufgebraucht",
+          "through_period": "Bis Periodenende"
+        }
+      },
+      "renewal": {
+        "name": "Profilstatus",
+        "state": {
+          "active": "Aktiv",
+          "not_renewing": "Keine Verlängerung"
+        }
+      },
+      "books": {
+        "name": "Hörbücher",
+        "state_attributes": {
+          "titel": {
+            "name": "Titel und Hörzeiten"
+          }
+        }
+      },
+      "tariff": {
+        "name": "Tarif"
+      },
+      "status": {
+        "name": "Abostatus",
+        "state": {
+          "active": "Aktiv",
+          "not_renewing": "Keine Verlängerung"
+        }
+      },
+      "payment": {
+        "name": "Nächste Zahlung"
+      },
+      "price": {
+        "name": "Rechnungsbetrag"
       }
     }
   }

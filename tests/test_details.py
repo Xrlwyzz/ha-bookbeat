@@ -28,7 +28,7 @@ class TestDetails(IsolatedAsyncioTestCase):
         self.assertEqual(r.average, 60)
         self.assertEqual(r.percent, 50)
         self.assertAlmostEqual(r.budget, 600 / 21)
-        self.assertEqual(r.projection, "20.03.2026")
+        self.assertEqual(r.projection, "2026-03-20")
 
     def test_exhausted_and_renewed(self):
         r = Reading(Profile("B", 0, 1200, 1203, "2026-03-30"),
@@ -36,7 +36,7 @@ class TestDetails(IsolatedAsyncioTestCase):
         self.assertIsNone(r.budget)
         self.assertIsNone(r.average)
         self.assertEqual(r.percent, 100)
-        self.assertEqual(r.projection, "Aufgebraucht")
+        self.assertEqual(r.projection, "exhausted")
         fresh = Reading(Profile("B", 1200, 1200, 0, "2026-04-29"),
                         r.today, Account(), True, ())
         self.assertEqual(fresh.days, 30)
@@ -51,6 +51,12 @@ class TestDetails(IsolatedAsyncioTestCase):
         self.assertEqual(last.budget, 600)
         self.assertEqual(last.average, 20)
         self.assertEqual(last.start, date(2026, 3, 2))
+        self.assertEqual(last.projection, "through_period")
+
+    def test_subscription_states(self):
+        self.assertEqual(Account(active=True).status, "active")
+        self.assertEqual(Account(active=False).status, "not_renewing")
+        self.assertIsNone(Account().status)
 
     def test_no_external_book_links(self):
         for url in ("//example.org/a", "https://api.bookbeat.com@other.org/a", "http://api.bookbeat.com"):
@@ -94,4 +100,4 @@ class TestDetails(IsolatedAsyncioTestCase):
         self.assertIsNone(result["1"].account.payment)
         self.assertEqual(result["1"].profile.remaining, 3)
         self.assertIsNone(result["1"].days)
-        self.assertEqual(result["1"].books[0][0], "Hörbuch 1")
+        self.assertIsNone(result["1"].books[0][0])

@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Вхід у BookBeat",
+        "description": "Увійдіть у німецький обліковий запис BookBeat, щоб додати всі профілі. Home Assistant зберігає сеанс і видаляє пароль.",
+        "data": {
+          "email": "Електронна пошта",
+          "password": "Пароль"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Вхід у BookBeat",
+        "description": "Увійдіть у німецький обліковий запис BookBeat, щоб додати всі профілі. Home Assistant зберігає сеанс і видаляє пароль.",
+        "data": {
+          "email": "Електронна пошта",
+          "password": "Пароль"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "BookBeat відхилив вхід. Перевірте адресу електронної пошти й пароль.",
+      "verification": "BookBeat вимагає підтвердження. Увійдіть на сайт BookBeat з тієї самої мережі та повторіть спробу.",
+      "cannot_connect": "Не вдалося ввійти або отримати час прослуховування. Перевірте сторінку «Meine Stunden» на сайті BookBeat."
+    },
+    "abort": {
+      "single_instance_allowed": "BookBeat уже налаштовано.",
+      "already_configured": "BookBeat уже налаштовано.",
+      "reauth_successful": "Повторний вхід виконано.",
+      "wrong_account": "Цей обліковий запис має інші профілі."
+    }
+  },
+  "common": {
+    "profile": "Профіль",
+    "account": "Обліковий запис",
+    "subscription": "Підписка BookBeat",
+    "audiobook": "Аудіокнига"
+  },
+  "entity": {
+    "sensor": {
+      "remaining": {
+        "name": "Залишок часу прослуховування",
+        "state_attributes": {
+          "profil": {
+            "name": "Профіль"
+          },
+          "restzeit": {
+            "name": "Залишок часу прослуховування"
+          },
+          "restminuten": {
+            "name": "Залишилося хвилин"
+          },
+          "kontingent_stunden": {
+            "name": "Години за тарифом"
+          },
+          "verbraucht_minuten": {
+            "name": "Використано хвилин"
+          },
+          "bezahlt_bis": {
+            "name": "Сплачено до"
+          },
+          "periodenbeginn": {
+            "name": "Початок періоду"
+          }
+        }
+      },
+      "used": {
+        "name": "Використаний час"
+      },
+      "allowance": {
+        "name": "Ліміт прослуховування"
+      },
+      "percent": {
+        "name": "Використана частка"
+      },
+      "end": {
+        "name": "Сплачено до"
+      },
+      "days": {
+        "name": "Залишилося днів"
+      },
+      "average": {
+        "name": "У середньому за день"
+      },
+      "budget": {
+        "name": "Доступно на день"
+      },
+      "projection": {
+        "name": "Коли закінчиться час",
+        "state": {
+          "exhausted": "Час вичерпано",
+          "through_period": "До кінця періоду"
+        }
+      },
+      "renewal": {
+        "name": "Стан профілю",
+        "state": {
+          "active": "Активний",
+          "not_renewing": "Без поновлення"
+        }
+      },
+      "books": {
+        "name": "Аудіокниги",
+        "state_attributes": {
+          "titel": {
+            "name": "Назви й час прослуховування"
+          }
+        }
+      },
+      "tariff": {
+        "name": "Тариф"
+      },
+      "status": {
+        "name": "Стан підписки",
+        "state": {
+          "active": "Активна",
+          "not_renewing": "Без поновлення"
+        }
+      },
+      "payment": {
+        "name": "Наступна оплата"
+      },
+      "price": {
+        "name": "Сума платежу"
+      }
+    }
+  }
+}

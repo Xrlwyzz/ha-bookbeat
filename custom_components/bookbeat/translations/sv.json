@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Logga in på BookBeat",
+        "description": "Logga in med ditt tyska BookBeat-konto för att lägga till alla profiler. Home Assistant sparar sessionen och tar bort lösenordet.",
+        "data": {
+          "email": "E-postadress",
+          "password": "Lösenord"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Logga in på BookBeat",
+        "description": "Logga in med ditt tyska BookBeat-konto för att lägga till alla profiler. Home Assistant sparar sessionen och tar bort lösenordet.",
+        "data": {
+          "email": "E-postadress",
+          "password": "Lösenord"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "BookBeat nekade inloggningen. Kontrollera e-postadressen och lösenordet.",
+      "verification": "BookBeat kräver verifiering. Logga in på BookBeats webbplats från samma nätverk och försök igen.",
+      "cannot_connect": "Det gick inte att logga in eller hämta lyssningstiden. Kontrollera sidan ”Meine Stunden” på BookBeat."
+    },
+    "abort": {
+      "single_instance_allowed": "BookBeat är redan konfigurerat.",
+      "already_configured": "BookBeat är redan konfigurerat.",
+      "reauth_successful": "Du är inloggad igen.",
+      "wrong_account": "Kontot har andra profiler."
+    }
+  },
+  "common": {
+    "profile": "Profil",
+    "account": "Konto",
+    "subscription": "BookBeat-abonnemang",
+    "audiobook": "Ljudbok"
+  },
+  "entity": {
+    "sensor": {
+      "remaining": {
+        "name": "Återstående lyssningstid",
+        "state_attributes": {
+          "profil": {
+            "name": "Profil"
+          },
+          "restzeit": {
+            "name": "Återstående lyssningstid"
+          },
+          "restminuten": {
+            "name": "Minuter kvar"
+          },
+          "kontingent_stunden": {
+            "name": "Inkluderade timmar"
+          },
+          "verbraucht_minuten": {
+            "name": "Använda minuter"
+          },
+          "bezahlt_bis": {
+            "name": "Betalt till och med"
+          },
+          "periodenbeginn": {
+            "name": "Periodens början"
+          }
+        }
+      },
+      "used": {
+        "name": "Använd tid"
+      },
+      "allowance": {
+        "name": "Inkluderad lyssningstid"
+      },
+      "percent": {
+        "name": "Använd andel"
+      },
+      "end": {
+        "name": "Betalt till och med"
+      },
+      "days": {
+        "name": "Dagar kvar"
+      },
+      "average": {
+        "name": "Dagligt genomsnitt"
+      },
+      "budget": {
+        "name": "Tid per dag"
+      },
+      "projection": {
+        "name": "Beräknat slutdatum",
+        "state": {
+          "exhausted": "Tiden är slut",
+          "through_period": "Till periodens slut"
+        }
+      },
+      "renewal": {
+        "name": "Profilstatus",
+        "state": {
+          "active": "Aktiv",
+          "not_renewing": "Förnyas inte"
+        }
+      },
+      "books": {
+        "name": "Ljudböcker",
+        "state_attributes": {
+          "titel": {
+            "name": "Titlar och lyssningstider"
+          }
+        }
+      },
+      "tariff": {
+        "name": "Abonnemangstyp"
+      },
+      "status": {
+        "name": "Abonnemangsstatus",
+        "state": {
+          "active": "Aktivt",
+          "not_renewing": "Förnyas inte"
+        }
+      },
+      "payment": {
+        "name": "Nästa betalning"
+      },
+      "price": {
+        "name": "Betalningsbelopp"
+      }
+    }
+  }
+}

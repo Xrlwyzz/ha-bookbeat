@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BookBeat’e giriş yap",
+        "description": "Tüm profilleri eklemek için Almanya’daki BookBeat hesabınızla giriş yapın. Home Assistant oturumu kaydeder ve parolayı siler.",
+        "data": {
+          "email": "E-posta",
+          "password": "Parola"
+        }
+      },
+      "reauth_confirm": {
+        "title": "BookBeat’e giriş yap",
+        "description": "Tüm profilleri eklemek için Almanya’daki BookBeat hesabınızla giriş yapın. Home Assistant oturumu kaydeder ve parolayı siler.",
+        "data": {
+          "email": "E-posta",
+          "password": "Parola"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "BookBeat girişi reddetti. E-posta adresinizi ve parolanızı kontrol edin.",
+      "verification": "BookBeat doğrulama istiyor. Aynı ağdan BookBeat sitesine giriş yapıp tekrar deneyin.",
+      "cannot_connect": "Giriş yapılamadı veya dinleme süresi alınamadı. BookBeat’teki “Meine Stunden” sayfasını kontrol edin."
+    },
+    "abort": {
+      "single_instance_allowed": "BookBeat zaten yapılandırılmış.",
+      "already_configured": "BookBeat zaten yapılandırılmış.",
+      "reauth_successful": "Yeniden giriş yapıldı.",
+      "wrong_account": "Bu hesabın profilleri farklı."
+    }
+  },
+  "common": {
+    "profile": "Profil",
+    "account": "Hesap",
+    "subscription": "BookBeat aboneliği",
+    "audiobook": "Sesli kitap"
+  },
+  "entity": {
+    "sensor": {
+      "remaining": {
+        "name": "Kalan dinleme süresi",
+        "state_attributes": {
+          "profil": {
+            "name": "Profil"
+          },
+          "restzeit": {
+            "name": "Kalan dinleme süresi"
+          },
+          "restminuten": {
+            "name": "Kalan dakika"
+          },
+          "kontingent_stunden": {
+            "name": "Pakete dahil saat"
+          },
+          "verbraucht_minuten": {
+            "name": "Kullanılan dakika"
+          },
+          "bezahlt_bis": {
+            "name": "Ödenen dönemin sonu"
+          },
+          "periodenbeginn": {
+            "name": "Dönem başlangıcı"
+          }
+        }
+      },
+      "used": {
+        "name": "Kullanılan süre"
+      },
+      "allowance": {
+        "name": "Dinleme kotası"
+      },
+      "percent": {
+        "name": "Kullanılan oran"
+      },
+      "end": {
+        "name": "Ödenen dönemin sonu"
+      },
+      "days": {
+        "name": "Kalan gün"
+      },
+      "average": {
+        "name": "Günlük ortalama"
+      },
+      "budget": {
+        "name": "Günlük süre"
+      },
+      "projection": {
+        "name": "Tahmini bitiş",
+        "state": {
+          "exhausted": "Tükendi",
+          "through_period": "Dönem sonuna kadar"
+        }
+      },
+      "renewal": {
+        "name": "Profil durumu",
+        "state": {
+          "active": "Etkin",
+          "not_renewing": "Yenilenmeyecek"
+        }
+      },
+      "books": {
+        "name": "Sesli kitaplar",
+        "state_attributes": {
+          "titel": {
+            "name": "Kitaplar ve dinleme süreleri"
+          }
+        }
+      },
+      "tariff": {
+        "name": "Paket"
+      },
+      "status": {
+        "name": "Abonelik durumu",
+        "state": {
+          "active": "Etkin",
+          "not_renewing": "Yenilenmeyecek"
+        }
+      },
+      "payment": {
+        "name": "Sonraki ödeme"
+      },
+      "price": {
+        "name": "Ödeme tutarı"
+      }
+    }
+  }
+}

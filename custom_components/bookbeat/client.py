@@ -54,7 +54,7 @@ def profiles(rows):
             allowed = round(60 * number(row["hourLimit"]))
             used = round(60 * number(row["totalHours"]) + number(row["totalMinutes"]))
             result[str(key)] = Profile(
-                str(row.get("firstName") or "Profil"),
+                str(row.get("firstName") or "").strip(),
                 max(0, allowed - used), allowed, used, row.get("paidUntil")
             )
     except (TypeError, KeyError, ValueError):

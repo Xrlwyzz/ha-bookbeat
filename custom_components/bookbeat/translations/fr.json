@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Se connecter à BookBeat",
+        "description": "Connectez-vous avec votre compte BookBeat allemand pour ajouter tous les profils. Home Assistant conserve la session et supprime le mot de passe.",
+        "data": {
+          "email": "Adresse e-mail",
+          "password": "Mot de passe"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Se connecter à BookBeat",
+        "description": "Connectez-vous avec votre compte BookBeat allemand pour ajouter tous les profils. Home Assistant conserve la session et supprime le mot de passe.",
+        "data": {
+          "email": "Adresse e-mail",
+          "password": "Mot de passe"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Connexion refusée. Vérifiez votre adresse e-mail et votre mot de passe.",
+      "verification": "BookBeat demande une vérification. Connectez-vous sur le site de BookBeat depuis le même réseau et réessayez.",
+      "cannot_connect": "Impossible de se connecter ou de récupérer le temps d’écoute. Consultez la page « Meine Stunden » de BookBeat."
+    },
+    "abort": {
+      "single_instance_allowed": "BookBeat est déjà configuré.",
+      "already_configured": "BookBeat est déjà configuré.",
+      "reauth_successful": "Connexion rétablie.",
+      "wrong_account": "Ce compte contient des profils différents."
+    }
+  },
+  "common": {
+    "profile": "Profil",
+    "account": "Compte",
+    "subscription": "Abonnement BookBeat",
+    "audiobook": "Livre audio"
+  },
+  "entity": {
+    "sensor": {
+      "remaining": {
+        "name": "Temps d’écoute restant",
+        "state_attributes": {
+          "profil": {
+            "name": "Profil"
+          },
+          "restzeit": {
+            "name": "Temps d’écoute restant"
+          },
+          "restminuten": {
+            "name": "Minutes restantes"
+          },
+          "kontingent_stunden": {
+            "name": "Heures incluses"
+          },
+          "verbraucht_minuten": {
+            "name": "Minutes utilisées"
+          },
+          "bezahlt_bis": {
+            "name": "Payé jusqu’au"
+          },
+          "periodenbeginn": {
+            "name": "Début de la période"
+          }
+        }
+      },
+      "used": {
+        "name": "Temps utilisé"
+      },
+      "allowance": {
+        "name": "Temps d’écoute inclus"
+      },
+      "percent": {
+        "name": "Part utilisée"
+      },
+      "end": {
+        "name": "Payé jusqu’au"
+      },
+      "days": {
+        "name": "Jours restants"
+      },
+      "average": {
+        "name": "Moyenne quotidienne"
+      },
+      "budget": {
+        "name": "Temps disponible par jour"
+      },
+      "projection": {
+        "name": "Épuisement estimé",
+        "state": {
+          "exhausted": "Temps épuisé",
+          "through_period": "Jusqu’à la fin de la période"
+        }
+      },
+      "renewal": {
+        "name": "État du profil",
+        "state": {
+          "active": "Actif",
+          "not_renewing": "Sans renouvellement"
+        }
+      },
+      "books": {
+        "name": "Livres audio",
+        "state_attributes": {
+          "titel": {
+            "name": "Titres et temps d’écoute"
+          }
+        }
+      },
+      "tariff": {
+        "name": "Formule"
+      },
+      "status": {
+        "name": "État de l’abonnement",
+        "state": {
+          "active": "Actif",
+          "not_renewing": "Sans renouvellement"
+        }
+      },
+      "payment": {
+        "name": "Prochain paiement"
+      },
+      "price": {
+        "name": "Montant à payer"
+      }
+    }
+  }
+}

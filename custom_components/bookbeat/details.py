@@ -56,7 +56,7 @@ class Account:
     def status(self):
         if self.active is None:
             return None
-        return "Aktiv" if self.active else "Keine Verlängerung"
+        return "active" if self.active else "not_renewing"
 
 
 @dataclass(frozen=True)
@@ -111,14 +111,14 @@ class Reading:
     @property
     def projection(self):
         if not self.profile.remaining:
-            return "Aufgebraucht"
+            return "exhausted"
         if not self.average:
             return None
         # The average includes today. The next daily allocation starts tomorrow.
         days = math.ceil(self.profile.remaining / self.average)
         if days >= self.days:
-            return "Bis Periodenende"
-        return (self.today + timedelta(days=days)).strftime("%d.%m.%Y")
+            return "through_period"
+        return (self.today + timedelta(days=days)).isoformat()
 
 
 class Details:
@@ -212,7 +212,8 @@ class Details:
         for key, profile in readings.items():
             books = None
             if key in by_profile:
-                books = tuple((self.titles.get(link, f"Hörbuch {i}"), duration)
-                              for i, (link, duration) in enumerate(by_profile[key], 1))
+                # Leave fallback labels to the presentation layer.
+                books = tuple((self.titles.get(link), duration)
+                              for link, duration in by_profile[key])
             result[key] = Reading(profile, today, self.account, self.renewals.get(key), books)
         return result

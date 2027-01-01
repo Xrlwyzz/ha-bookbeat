@@ -1,0 +1,254 @@
+{
+  "type": "sections",
+  "title": "Media",
+  "path": "media",
+  "icon": "mdi:play-box-multiple",
+  "max_columns": 2,
+  "sections": [
+    {
+      "type": "grid",
+      "column_span": 2,
+      "cards": [
+        {
+          "type": "heading",
+          "heading": "BookBeat",
+          "icon": "mdi:headphones",
+          "heading_style": "title"
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.bookbeat_subscription_plan",
+          "name": "Plan",
+          "icon": "mdi:ticket-outline",
+          "color": "indigo",
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.bookbeat_subscription_subscription_status",
+          "name": "Subscription",
+          "icon": "mdi:calendar-sync",
+          "color": "indigo",
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.bookbeat_subscription_next_payment",
+          "name": "Next payment",
+          "icon": "mdi:calendar-month",
+          "color": "indigo",
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.bookbeat_subscription_payment_amount",
+          "name": "Total amount",
+          "icon": "mdi:cash",
+          "color": "indigo",
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "cards": [
+        {
+          "type": "heading",
+          "heading": "Profile 1",
+          "icon": "mdi:account-outline",
+          "heading_style": "title"
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.bookbeat_profile_1_remaining_listening_time",
+          "name": "Left",
+          "icon": "mdi:headphones",
+          "color": "#4274CF",
+          "state_content": [
+            "restzeit"
+          ],
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.bookbeat_profile_1_allowance_used",
+          "name": "Used",
+          "icon": "mdi:chart-donut",
+          "color": "#4274CF",
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "markdown",
+          "content": "{% set e = 'sensor.bookbeat_profile_1_remaining_listening_time' %}\n{% set mins = state_attr(e, 'verbraucht_minuten') %}\n{% set end = states('sensor.bookbeat_profile_1_paid_through') %}\n{% set avg = states('sensor.bookbeat_profile_1_daily_average') %}\n{% set budget = states('sensor.bookbeat_profile_1_daily_budget') %}\n{% set days = states('sensor.bookbeat_profile_1_days_left') %}\n{% set projection = states('sensor.bookbeat_profile_1_estimated_end_of_listening_time') %}\n{% set plan = states('sensor.bookbeat_profile_1_listening_allowance') %}\n{% if has_value(e) and mins is number %}\n<table role=\"presentation\" width=\"100%\">\n<tr><td>Used</td><td align=\"right\"><b>{{ mins // 60 }} h {{ '%02d' | format(mins % 60) }} min</b> of {{ '%g' | format(plan | float) if is_number(plan) else '–' }} h</td></tr>\n<tr><td>Paid through</td><td align=\"right\">{{ as_datetime(end).strftime('%Y-%m-%d') if as_datetime(end, none) else '–' }}</td></tr>\n<tr><td>Remaining</td><td align=\"right\">{{ days | int if is_number(days) else '–' }} {{ 'day' if days | int(-1) == 1 else 'days' }}</td></tr>\n<tr><td>Daily average</td><td align=\"right\">{{ (avg | float | round | int | string) ~ ' min' if is_number(avg) else '–' }}</td></tr>\n<tr><td>Daily budget</td><td align=\"right\">{{ (budget | float | round | int | string) ~ ' min' if is_number(budget) else '–' }}</td></tr>\n<tr><td>Estimated coverage</td><td align=\"right\">{{ as_datetime(projection).strftime('%Y-%m-%d') if as_datetime(projection, none) else {'exhausted': 'Used up', 'through_period': 'Until the end of the period'}.get(projection, projection) if has_value('sensor.bookbeat_profile_1_estimated_end_of_listening_time') else '–' }}</td></tr>\n<tr><td>Profile</td><td align=\"right\">{% set status = states('sensor.bookbeat_profile_1_profile_status') %}{{ {'active': 'Active', 'not_renewing': 'Not renewing'}.get(status, status) if has_value('sensor.bookbeat_profile_1_profile_status') else '–' }}</td></tr>\n</table>\n{% else %}Listening time is currently unavailable.{% endif %}",
+          "grid_options": {
+            "columns": "full",
+            "rows": "auto"
+          }
+        },
+        {
+          "type": "markdown",
+          "content": "{% set e = 'sensor.bookbeat_profile_1_audiobooks' %}\n{% set items = state_attr(e,'titel') or [] %}\n{% if not has_value(e) %}Audiobooks are currently unavailable.\n{% elif not items %}No audiobooks yet this period.\n{% else %}**{{ items | count }} {{ 'audiobook' if items | count == 1 else 'audiobooks' }} this period**\n\n<table role=\"presentation\" width=\"100%\">\n{% for book in items | sort(attribute='dauer', reverse=true) %}<tr><td>{{ book.name | e }}</td><td align=\"right\" width=\"104\"><b>{% set d = book.dauer.split(':') %}{{ ('%d h %02d min' | format(d[0] | int, d[1] | int)) if d | count == 3 and is_number(d[0]) and is_number(d[1]) else book.dauer | e }}</b></td></tr>\n{% endfor %}</table>\n{% endif %}",
+          "grid_options": {
+            "columns": "full",
+            "rows": "auto"
+          }
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "cards": [
+        {
+          "type": "heading",
+          "heading": "Profile 2",
+          "icon": "mdi:account-outline",
+          "heading_style": "title"
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.bookbeat_profile_2_remaining_listening_time",
+          "name": "Left",
+          "icon": "mdi:headphones",
+          "color": "#B55C92",
+          "state_content": [
+            "restzeit"
+          ],
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "tile",
+          "entity": "sensor.bookbeat_profile_2_allowance_used",
+          "name": "Used",
+          "icon": "mdi:chart-donut",
+          "color": "#B55C92",
+          "grid_options": {
+            "columns": 6,
+            "rows": 1
+          }
+        },
+        {
+          "type": "markdown",
+          "content": "{% set e = 'sensor.bookbeat_profile_2_remaining_listening_time' %}\n{% set mins = state_attr(e, 'verbraucht_minuten') %}\n{% set end = states('sensor.bookbeat_profile_2_paid_through') %}\n{% set avg = states('sensor.bookbeat_profile_2_daily_average') %}\n{% set budget = states('sensor.bookbeat_profile_2_daily_budget') %}\n{% set days = states('sensor.bookbeat_profile_2_days_left') %}\n{% set projection = states('sensor.bookbeat_profile_2_estimated_end_of_listening_time') %}\n{% set plan = states('sensor.bookbeat_profile_2_listening_allowance') %}\n{% if has_value(e) and mins is number %}\n<table role=\"presentation\" width=\"100%\">\n<tr><td>Used</td><td align=\"right\"><b>{{ mins // 60 }} h {{ '%02d' | format(mins % 60) }} min</b> of {{ '%g' | format(plan | float) if is_number(plan) else '–' }} h</td></tr>\n<tr><td>Paid through</td><td align=\"right\">{{ as_datetime(end).strftime('%Y-%m-%d') if as_datetime(end, none) else '–' }}</td></tr>\n<tr><td>Remaining</td><td align=\"right\">{{ days | int if is_number(days) else '–' }} {{ 'day' if days | int(-1) == 1 else 'days' }}</td></tr>\n<tr><td>Daily average</td><td align=\"right\">{{ (avg | float | round | int | string) ~ ' min' if is_number(avg) else '–' }}</td></tr>\n<tr><td>Daily budget</td><td align=\"right\">{{ (budget | float | round | int | string) ~ ' min' if is_number(budget) else '–' }}</td></tr>\n<tr><td>Estimated coverage</td><td align=\"right\">{{ as_datetime(projection).strftime('%Y-%m-%d') if as_datetime(projection, none) else {'exhausted': 'Used up', 'through_period': 'Until the end of the period'}.get(projection, projection) if has_value('sensor.bookbeat_profile_2_estimated_end_of_listening_time') else '–' }}</td></tr>\n<tr><td>Profile</td><td align=\"right\">{% set status = states('sensor.bookbeat_profile_2_profile_status') %}{{ {'active': 'Active', 'not_renewing': 'Not renewing'}.get(status, status) if has_value('sensor.bookbeat_profile_2_profile_status') else '–' }}</td></tr>\n</table>\n{% else %}Listening time is currently unavailable.{% endif %}",
+          "grid_options": {
+            "columns": "full",
+            "rows": "auto"
+          }
+        },
+        {
+          "type": "markdown",
+          "content": "{% set e = 'sensor.bookbeat_profile_2_audiobooks' %}\n{% set items = state_attr(e,'titel') or [] %}\n{% if not has_value(e) %}Audiobooks are currently unavailable.\n{% elif not items %}No audiobooks yet this period.\n{% else %}**{{ items | count }} {{ 'audiobook' if items | count == 1 else 'audiobooks' }} this period**\n\n<table role=\"presentation\" width=\"100%\">\n{% for book in items | sort(attribute='dauer', reverse=true) %}<tr><td>{{ book.name | e }}</td><td align=\"right\" width=\"104\"><b>{% set d = book.dauer.split(':') %}{{ ('%d h %02d min' | format(d[0] | int, d[1] | int)) if d | count == 3 and is_number(d[0]) and is_number(d[1]) else book.dauer | e }}</b></td></tr>\n{% endfor %}</table>\n{% endif %}",
+          "grid_options": {
+            "columns": "full",
+            "rows": "auto"
+          }
+        }
+      ]
+    },
+    {
+      "type": "grid",
+      "column_span": 2,
+      "cards": [
+        {
+          "type": "heading",
+          "heading": "Listening history",
+          "icon": "mdi:chart-bar",
+          "heading_style": "title"
+        },
+        {
+          "type": "markdown",
+          "content": "Charts start when Home Assistant begins recording usage. New values appear after statistics are calculated.",
+          "grid_options": {
+            "columns": "full",
+            "rows": "auto"
+          },
+          "text_only": true
+        },
+        {
+          "type": "heading",
+          "heading": "Daily · 30 days",
+          "icon": "mdi:calendar-today",
+          "heading_style": "subtitle"
+        },
+        {
+          "type": "statistics-graph",
+          "stat_types": [
+            "change"
+          ],
+          "chart_type": "bar",
+          "period": "day",
+          "days_to_show": 30,
+          "hide_legend": false,
+          "entities": [
+            {
+              "entity": "sensor.bookbeat_profile_1_time_used",
+              "name": "Profile 1",
+              "color": "#4274CF"
+            },
+            {
+              "entity": "sensor.bookbeat_profile_2_time_used",
+              "name": "Profile 2",
+              "color": "#B55C92"
+            }
+          ],
+          "grid_options": {
+            "columns": "full",
+            "rows": 5
+          }
+        },
+        {
+          "type": "heading",
+          "heading": "Monthly · 180 days",
+          "icon": "mdi:calendar-month-outline",
+          "heading_style": "subtitle"
+        },
+        {
+          "type": "statistics-graph",
+          "stat_types": [
+            "change"
+          ],
+          "chart_type": "bar",
+          "period": "month",
+          "days_to_show": 180,
+          "hide_legend": false,
+          "entities": [
+            {
+              "entity": "sensor.bookbeat_profile_1_time_used",
+              "name": "Profile 1",
+              "color": "#4274CF"
+            },
+            {
+              "entity": "sensor.bookbeat_profile_2_time_used",
+              "name": "Profile 2",
+              "color": "#B55C92"
+            }
+          ],
+          "grid_options": {
+            "columns": "full",
+            "rows": 5
+          }
+        }
+      ]
+    }
+  ]
+}

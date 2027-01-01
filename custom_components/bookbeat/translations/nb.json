@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Logg inn på BookBeat",
+        "description": "Logg inn med den tyske BookBeat-kontoen din for å legge til alle profilene. Home Assistant lagrer økten og sletter passordet.",
+        "data": {
+          "email": "E-postadresse",
+          "password": "Passord"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Logg inn på BookBeat",
+        "description": "Logg inn med den tyske BookBeat-kontoen din for å legge til alle profilene. Home Assistant lagrer økten og sletter passordet.",
+        "data": {
+          "email": "E-postadresse",
+          "password": "Passord"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "BookBeat avviste innloggingen. Sjekk e-postadressen og passordet.",
+      "verification": "BookBeat krever bekreftelse. Logg inn på nettstedet til BookBeat fra samme nettverk og prøv igjen.",
+      "cannot_connect": "Kunne ikke logge inn eller hente lyttetiden. Sjekk siden «Meine Stunden» på BookBeat."
+    },
+    "abort": {
+      "single_instance_allowed": "BookBeat er allerede konfigurert.",
+      "already_configured": "BookBeat er allerede konfigurert.",
+      "reauth_successful": "Du er logget inn igjen.",
+      "wrong_account": "Denne kontoen har andre profiler."
+    }
+  },
+  "common": {
+    "profile": "Profil",
+    "account": "Konto",
+    "subscription": "BookBeat-abonnement",
+    "audiobook": "Lydbok"
+  },
+  "entity": {
+    "sensor": {
+      "remaining": {
+        "name": "Gjenværende lyttetid",
+        "state_attributes": {
+          "profil": {
+            "name": "Profil"
+          },
+          "restzeit": {
+            "name": "Gjenværende lyttetid"
+          },
+          "restminuten": {
+            "name": "Minutter igjen"
+          },
+          "kontingent_stunden": {
+            "name": "Inkluderte timer"
+          },
+          "verbraucht_minuten": {
+            "name": "Brukte minutter"
+          },
+          "bezahlt_bis": {
+            "name": "Betalt til og med"
+          },
+          "periodenbeginn": {
+            "name": "Periodestart"
+          }
+        }
+      },
+      "used": {
+        "name": "Brukt tid"
+      },
+      "allowance": {
+        "name": "Inkludert lyttetid"
+      },
+      "percent": {
+        "name": "Brukt andel"
+      },
+      "end": {
+        "name": "Betalt til og med"
+      },
+      "days": {
+        "name": "Dager igjen"
+      },
+      "average": {
+        "name": "Daglig gjennomsnitt"
+      },
+      "budget": {
+        "name": "Tid per dag"
+      },
+      "projection": {
+        "name": "Forventet sluttdato",
+        "state": {
+          "exhausted": "Brukt opp",
+          "through_period": "Til slutten av perioden"
+        }
+      },
+      "renewal": {
+        "name": "Profilstatus",
+        "state": {
+          "active": "Aktiv",
+          "not_renewing": "Fornyes ikke"
+        }
+      },
+      "books": {
+        "name": "Lydbøker",
+        "state_attributes": {
+          "titel": {
+            "name": "Titler og lyttetider"
+          }
+        }
+      },
+      "tariff": {
+        "name": "Abonnementstype"
+      },
+      "status": {
+        "name": "Abonnementsstatus",
+        "state": {
+          "active": "Aktivt",
+          "not_renewing": "Fornyes ikke"
+        }
+      },
+      "payment": {
+        "name": "Neste betaling"
+      },
+      "price": {
+        "name": "Betalingsbeløp"
+      }
+    }
+  }
+}

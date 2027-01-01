@@ -1,0 +1,128 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kirjaudu BookBeatiin",
+        "description": "Lisää kaikki profiilit kirjautumalla saksalaisella BookBeat-tililläsi. Home Assistant tallentaa istunnon ja poistaa salasanan.",
+        "data": {
+          "email": "Sähköposti",
+          "password": "Salasana"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Kirjaudu BookBeatiin",
+        "description": "Lisää kaikki profiilit kirjautumalla saksalaisella BookBeat-tililläsi. Home Assistant tallentaa istunnon ja poistaa salasanan.",
+        "data": {
+          "email": "Sähköposti",
+          "password": "Salasana"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "BookBeat hylkäsi kirjautumisen. Tarkista sähköpostiosoite ja salasana.",
+      "verification": "BookBeat vaatii vahvistuksen. Kirjaudu BookBeatin sivustolle samasta verkosta ja yritä uudelleen.",
+      "cannot_connect": "Kirjautuminen tai kuunteluajan haku epäonnistui. Tarkista BookBeatin Meine Stunden -sivu."
+    },
+    "abort": {
+      "single_instance_allowed": "BookBeat on jo määritetty.",
+      "already_configured": "BookBeat on jo määritetty.",
+      "reauth_successful": "Kirjauduit uudelleen.",
+      "wrong_account": "Tällä tilillä on eri profiilit."
+    }
+  },
+  "common": {
+    "profile": "Profiili",
+    "account": "Tili",
+    "subscription": "BookBeat-tilaus",
+    "audiobook": "Äänikirja"
+  },
+  "entity": {
+    "sensor": {
+      "remaining": {
+        "name": "Kuunteluaikaa jäljellä",
+        "state_attributes": {
+          "profil": {
+            "name": "Profiili"
+          },
+          "restzeit": {
+            "name": "Kuunteluaikaa jäljellä"
+          },
+          "restminuten": {
+            "name": "Minuutteja jäljellä"
+          },
+          "kontingent_stunden": {
+            "name": "Tilaukseen sisältyvät tunnit"
+          },
+          "verbraucht_minuten": {
+            "name": "Käytetyt minuutit"
+          },
+          "bezahlt_bis": {
+            "name": "Maksettu asti"
+          },
+          "periodenbeginn": {
+            "name": "Kauden alku"
+          }
+        }
+      },
+      "used": {
+        "name": "Käytetty aika"
+      },
+      "allowance": {
+        "name": "Tilaukseen sisältyvä kuunteluaika"
+      },
+      "percent": {
+        "name": "Käytetty osuus"
+      },
+      "end": {
+        "name": "Maksettu asti"
+      },
+      "days": {
+        "name": "Päiviä jäljellä"
+      },
+      "average": {
+        "name": "Päiväkeskiarvo"
+      },
+      "budget": {
+        "name": "Aikaa päivässä"
+      },
+      "projection": {
+        "name": "Arvioitu loppumispäivä",
+        "state": {
+          "exhausted": "Käytetty loppuun",
+          "through_period": "Kauden loppuun asti"
+        }
+      },
+      "renewal": {
+        "name": "Profiilin tila",
+        "state": {
+          "active": "Aktiivinen",
+          "not_renewing": "Ei uusita"
+        }
+      },
+      "books": {
+        "name": "Äänikirjat",
+        "state_attributes": {
+          "titel": {
+            "name": "Kirjat ja kuunteluajat"
+          }
+        }
+      },
+      "tariff": {
+        "name": "Tilaustyyppi"
+      },
+      "status": {
+        "name": "Tilauksen tila",
+        "state": {
+          "active": "Aktiivinen",
+          "not_renewing": "Ei uusita"
+        }
+      },
+      "payment": {
+        "name": "Seuraava maksu"
+      },
+      "price": {
+        "name": "Maksun määrä"
+      }
+    }
+  }
+}
