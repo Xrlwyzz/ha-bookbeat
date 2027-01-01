@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to BookBeat",
+        "description": "Sign in once with your German BookBeat account to add all profiles. Home Assistant stores the session and discards your password.",
+        "data": {
+          "email": "E-Mail",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to BookBeat",
+        "description": "Sign in once with your German BookBeat account to add all profiles. Home Assistant stores the session and discards your password.",
+        "data": {
+          "email": "E-Mail",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "BookBeat rejected the login.",
+      "verification": "BookBeat requires verification. Sign in on the website from the same network first.",
+      "cannot_connect": "Unable to sign in or load My Hours."
+    },
+    "abort": {
+      "single_instance_allowed": "Already set up.",
+      "already_configured": "Already set up.",
+      "reauth_successful": "Signed in again.",
+      "wrong_account": "No matching profiles."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "remaining": {
+        "name": "Remaining listening time"
+      }
+    }
+  }
+}

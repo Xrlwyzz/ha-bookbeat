@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "BookBeat anmelden",
+        "description": "Melde dich einmal mit eurem deutschen BookBeat-Konto an. Alle Profile werden automatisch erkannt. Home Assistant speichert die Sitzung, aber kein Passwort.",
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort"
+        }
+      },
+      "reauth_confirm": {
+        "title": "BookBeat anmelden",
+        "description": "Melde dich einmal mit eurem deutschen BookBeat-Konto an. Alle Profile werden automatisch erkannt. Home Assistant speichert die Sitzung, aber kein Passwort.",
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "BookBeat hat die Anmeldung abgelehnt. Bitte prüfe E-Mail und Passwort.",
+      "verification": "BookBeat verlangt eine zusätzliche Prüfung. Melde dich auf der BookBeat-Website im selben Netzwerk an und versuche es danach erneut.",
+      "cannot_connect": "Anmeldung oder Stundenabruf fehlgeschlagen. Prüfe, ob „Meine Stunden“ auf der BookBeat-Webseite verfügbar ist."
+    },
+    "abort": {
+      "single_instance_allowed": "BookBeat wurde bereits eingerichtet.",
+      "already_configured": "Bereits eingerichtet.",
+      "reauth_successful": "Anmeldung erneuert.",
+      "wrong_account": "Das Konto hat andere Profile."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "remaining": {
+        "name": "Verbleibende Hörzeit"
+      }
+    }
+  }
+}
