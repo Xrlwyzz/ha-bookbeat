@@ -2,12 +2,14 @@
 from datetime import timedelta
 import logging
 
+from homeassistant.util import dt as dt_util
 from homeassistant.const import Platform
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .client import BookBeat, BookBeatError, LoginRequired
+from .details import Details
 
 DOMAIN = "bookbeat"
 PLATFORMS = [Platform.SENSOR]
@@ -15,10 +17,12 @@ PLATFORMS = [Platform.SENSOR]
 
 async def async_setup_entry(hass, entry):
     client = BookBeat(async_get_clientsession(hass), entry.data["tokens"])
+    details = Details(client)
 
     async def update():
         try:
-            return await client.read()
+            readings = await client.read()
+            return await details.enrich(readings, dt_util.now().date())
         except LoginRequired:
             raise ConfigEntryAuthFailed("BookBeat login expired") from None
         except BookBeatError as err:

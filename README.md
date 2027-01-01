@@ -1,20 +1,33 @@
 # BookBeat für Home Assistant
 
-Inoffizielle Integration für die deutsche BookBeat-Kontoseite. Für jedes Profil wird ein eigener Sensor „Verbleibende Hörzeit“ angelegt. Die Daten stammen aus [Meine Stunden](https://www.bookbeat.com/de/account/consumption). Änderungen am Webzugang von BookBeat können eine Anpassung erfordern.
+Inoffizielle Integration für die deutsche [BookBeat-Kontoseite](https://www.bookbeat.com/de/account/consumption). Sie liest das gemeinsame Konto und alle Profile. Sie löst keine Benachrichtigungen aus und ändert weder Vertrag noch Wiedergabe. Änderungen an der Website können Anpassungen erfordern.
 
-## Einrichtung
+## Einrichtung und Update
 
-1. Den Ordner `custom_components/bookbeat` in den gleichnamigen Unterordner im Home-Assistant-Konfigurationsverzeichnis kopieren. Home Assistant Core neu starten.
-2. Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach **BookBeat** suchen.
-3. Das gemeinsame BookBeat-Konto einmal mit E-Mail-Adresse und Passwort anmelden. Dazu eine vertrauenswürdige HA-Verbindung verwenden, vorzugsweise über HTTPS.
+1. Den Ordner `custom_components/bookbeat` ins Konfigurationsverzeichnis kopieren, sodass `custom_components/bookbeat/manifest.json` dort liegt.
+2. Die Konfiguration prüfen und Home Assistant Core neu starten.
+3. Bei der Ersteinrichtung unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach **BookBeat** suchen und mit E-Mail-Adresse und Passwort über eine vertrauenswürdige HA-Verbindung anmelden. Eine von BookBeat verlangte interaktive Prüfung kann die Einrichtung verhindern.
 
-Die Integration unterstützt ein Konto mit mehreren Profilen. Sie speichert in Home Assistant die Sitzungsdaten und Profil-IDs. Zugangsdaten nur im HA-Dialog eingeben. Die Sitzung und Sicherungen von Home Assistant vertraulich behandeln. Wenn BookBeat die Sitzung nicht mehr erneuert, fordert Home Assistant zur erneuten Anmeldung auf. Eine von BookBeat verlangte interaktive Prüfung kann die Einrichtung verhindern.
+Beim Update bleiben die IDs der bisherigen Restzeitsensoren und ihre Attribute erhalten. Die Integration speichert Sitzungsdaten und Profil-IDs. Behandle auch die HA-Sicherungen vertraulich. Bei abgelaufener Sitzung kann eine erneute Anmeldung erforderlich sein.
 
-## Sensorwerte
+## Daten pro Profil
 
-Alle 15 Minuten ruft die Integration das Kontingent sowie die verbrauchten Stunden und Minuten ab. Die Restzeit entspricht der Differenz, mindestens null. Die Einheiten und Zeiträume stammen von BookBeat. Eine feste Monatsgrenze wird nicht angenommen. Die Zuordnung erfolgt nach Profil-ID, auch bei gleicher Namensanzeige.
+- Restzeit, Verbrauch und Kontingent in Stunden. Der Restzeitsensor hat unter anderem die Attribute `restzeit`, `restminuten`, `verbraucht_minuten`, `kontingent_stunden`, `bezahlt_bis` und `periodenbeginn`. Die Differenz fällt nie unter null. Der Verbrauch zeigt auch eine Überziehung. Auslastung ist auf 100 % begrenzt.
+- Bezahltes Periodenende, verbleibende Kalendertage und Verlängerungsstatus. Das Tagesbudget teilt die Restminuten durch die Resttage einschließlich heute, ohne den neuen Abrechnungstag. Der Tagesdurchschnitt berücksichtigt alle Kalendertage seit Beginn einschließlich heute. Fehlt der passende Beginn, setzt die Berechnung die regulären 30 Tage an.
+- Reichweite als einfache Hochrechnung mit dem bisherigen Durchschnitt ab morgen, begrenzt auf den laufenden Zeitraum. Ohne Verbrauch gibt es keine Hochrechnung.
+- Die Anzahl der im Zeitraum gehörten Hörbücher zählt auch angefangene Titel. Das Live-Attribut `titel` des Hörbuchsensors enthält je Eintrag `name` und `dauer`. E-Books werden bei dieser Liste ausgelassen. Der Gesamtverbrauch umfasst alle von BookBeat angerechneten Formate. Titel sind für HA-Nutzer mit Zugriff auf diese Entitäten sichtbar. Der Recorder zeichnet die Titelliste nicht auf.
 
-Der Sensorwert ist eine Dezimalzahl in Stunden. Das Attribut `restzeit` zeigt beispielsweise `7 h 05 min`. Weitere Attribute sind `profil`, `restminuten`, `kontingent_stunden`, `verbraucht_minuten` und `bezahlt_bis`. Bei einem Abruffehler wird der Sensor nicht verfügbar. Buchtitel und Hörverläufe werden weder als Attribute bereitgestellt noch in der Integration gespeichert.
+## Gemeinsames Konto und Verlauf
+
+Tarif, Abo-Verlängerungsstatus, nächste Zahlung und Gesamtbetrag in EUR werden einmal je Konto angezeigt. Das Ende des bezahlten Zeitraums ist kein Zahlungsnachweis. Ein fehlender Betrag wird nicht als null ausgegeben.
+
+Die Stunden werden alle 15 Minuten aktualisiert. Die Vertragsdaten werden bis zu zwei Stunden zwischengespeichert, die Buchtitel für den laufenden Zeitraum. Bei einem Ausfall der Zusatzabfragen bleiben die Restzeiten nutzbar. Fehlende Buchmetadaten erhalten einen nummerierten Platzhalter.
+
+Der Verbrauchssensor verwendet die HA-Langzeitstatistik mit dem Periodenbeginn als Rücksetzzeitpunkt. Die Aufzeichnung startet bei der Einrichtung. Frühere Tageswerte werden nicht rekonstruiert. Die Diagramme verwenden die Änderungen des Verbrauchs, nicht die Summe der über den Tag erfassten Zählerstände.
+
+## Medienansicht
+
+`medien.example.json` enthält eine einzelne Sections-Ansicht für ein bestehendes Dashboard. Die Beispielnamen und Entitäts-IDs (auch in Markdown) durch die tatsächlichen IDs der beiden Profile ersetzen. Die Ansicht zeigt die gemeinsame Rechnung einmal, die einzelnen Profilwerte und die Langzeitstatistik je Tag und je Kalendermonat. Titel werden nach Dauer sortiert. Die Ansicht benötigt keine externen Karten.
 
 ## Tests
 
@@ -28,4 +41,4 @@ Die Tests verwenden Beispieldaten und keine echte Anmeldung.
 
 ## Deinstallation
 
-Den BookBeat-Eintrag unter Geräte & Dienste entfernen, den Ordner `custom_components/bookbeat` entfernen und Core neu starten.
+BookBeat-Karten entfernen, den Eintrag unter Geräte & Dienste löschen, den Ordner `custom_components/bookbeat` entfernen und Core neu starten.

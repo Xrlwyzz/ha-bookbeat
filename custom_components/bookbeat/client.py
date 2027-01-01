@@ -9,6 +9,8 @@ from yarl import URL
 WEB = URL("https://www.bookbeat.com")
 API = URL("https://api.bookbeat.com")
 HOURS = API / "api/views/web/account/myhours"
+EDGE = URL("https://edge.bookbeat.com")
+SEARCH = URL("https://search-api.bookbeat.com")
 TOKENS = ("bb_token", "bb_refreshtoken")
 
 
@@ -80,6 +82,7 @@ def consumption_url(view):
 class BookBeat:
     def __init__(self, session, tokens=None):
         self.session = session
+        self.catalog = {}
         self.tokens = dict(tokens or {})
         self.session_id = str(uuid.uuid4())
 
@@ -91,12 +94,15 @@ class BookBeat:
             "Accept": "application/json, application/hal+json",
         }
         cookies = {"bb_market": "de", "bb-session-id": self.session_id}
-        if url.origin() == API:
+        if url.origin() in (API, EDGE):
+            headers["bb-follow"] = "true"
             headers["api-version"] = "20"
+        elif url.origin() == SEARCH:
+            cookies = {}
         elif url.origin() != WEB:
             raise BookBeatError("Unexpected origin")
         for key in TOKENS:
-            if key in self.tokens and (key == "bb_token" or auth):
+            if url.origin() != SEARCH and key in self.tokens and (key == "bb_token" or auth):
                 cookies[key] = self.tokens[key]
         try:
             async with self.session.request(
@@ -133,7 +139,10 @@ class BookBeat:
         for attempt in range(2):
             try:
                 view = await self.request(HOURS)
-                return profiles(await self.request(consumption_url(view)))
+                rows = await self.request(consumption_url(view))
+                readings = profiles(rows)
+                self.catalog = {str(r["userId"]): r.get("books") for r in rows}
+                return readings
             except LoginRequired:
                 if attempt or not self.tokens.get("bb_refreshtoken"):
                     raise
