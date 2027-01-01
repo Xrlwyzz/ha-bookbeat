@@ -1,4 +1,4 @@
-"""Read the same per-profile allowances as BookBeat's German My Hours page."""
+"""Read per-profile allowances from the account's BookBeat market."""
 
 from dataclasses import dataclass
 import uuid
@@ -12,6 +12,22 @@ HOURS = API / "api/views/web/account/myhours"
 EDGE = URL("https://edge.bookbeat.com")
 SEARCH = URL("https://search-api.bookbeat.com")
 TOKENS = ("bb_token", "bb_refreshtoken")
+
+# Entries created before country selection used the German site exclusively.
+LEGACY_COUNTRY = "DE"
+
+# BookBeat's billing currencies, not necessarily the local legal tender.
+# Keep in sync with https://www.bookbeat.com/market and the regional price pages.
+CURRENCIES = {
+    **dict.fromkeys("AT BE BG CY DE EE ES FI FR GR HR HU IE IT LT LU LV MT NL PT RO SI SK".split(), "EUR"),
+    "CH": "CHF",
+    "CZ": "CZK",
+    "DK": "DKK",
+    "GB": "GBP",
+    "NO": "NOK",
+    "PL": "PLN",
+    "SE": "SEK",
+}
 
 
 class BookBeatError(Exception):
@@ -80,7 +96,11 @@ def consumption_url(view):
 
 
 class BookBeat:
-    def __init__(self, session, tokens=None):
+    def __init__(self, session, tokens=None, *, country=LEGACY_COUNTRY):
+        if country not in CURRENCIES:
+            raise ValueError("Unsupported BookBeat country")
+        # HA uses ISO 3166-1 alpha-2. BookBeat calls the British market "uk".
+        self.market = "uk" if country == "GB" else country.lower()
         self.session = session
         self.catalog = {}
         self.tokens = dict(tokens or {})
@@ -88,12 +108,12 @@ class BookBeat:
 
     async def request(self, url, payload=None, *, auth=False):
         headers = {
-            "bb-client": "bookbeatweb", "bb-market": "de",
+            "bb-client": "bookbeatweb", "bb-market": self.market,
             "bb-session-id": self.session_id, "bb-trace-id": str(uuid.uuid4()),
-            "Origin": str(WEB), "Referer": str(WEB / "de/account/consumption"),
+            "Origin": str(WEB), "Referer": str(WEB / self.market / "account/consumption"),
             "Accept": "application/json, application/hal+json",
         }
-        cookies = {"bb_market": "de", "bb-session-id": self.session_id}
+        cookies = {"bb_market": self.market, "bb-session-id": self.session_id}
         if url.origin() in (API, EDGE):
             headers["bb-follow"] = "true"
             headers["api-version"] = "20"

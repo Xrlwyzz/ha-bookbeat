@@ -3,16 +3,18 @@
     "step": {
       "user": {
         "title": "登录 BookBeat",
-        "description": "使用德国区 BookBeat 账号登录即可添加所有个人资料。Home Assistant 会保存会话并丢弃密码。",
+        "description": "请选择注册 BookBeat 账号时所在的国家并登录，以添加所有个人资料。Home Assistant 会保存会话并丢弃密码。",
         "data": {
+          "country": "BookBeat 账号注册国家",
           "email": "电子邮箱",
           "password": "密码"
         }
       },
       "reauth_confirm": {
         "title": "登录 BookBeat",
-        "description": "使用德国区 BookBeat 账号登录即可添加所有个人资料。Home Assistant 会保存会话并丢弃密码。",
+        "description": "请选择注册 BookBeat 账号时所在的国家并登录，以添加所有个人资料。Home Assistant 会保存会话并丢弃密码。",
         "data": {
+          "country": "BookBeat 账号注册国家",
           "email": "电子邮箱",
           "password": "密码"
         }

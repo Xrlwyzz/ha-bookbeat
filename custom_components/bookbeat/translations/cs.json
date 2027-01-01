@@ -3,16 +3,18 @@
     "step": {
       "user": {
         "title": "Přihlásit se k BookBeat",
-        "description": "Přihlaste se pomocí německého účtu BookBeat a přidejte všechny profily. Home Assistant uloží relaci a zahodí heslo.",
+        "description": "Vyberte zemi, ve které jste si zaregistrovali účet BookBeat, a přihlaste se pro přidání všech profilů. Home Assistant uloží relaci a heslo zahodí.",
         "data": {
+          "country": "Země účtu BookBeat",
           "email": "E-mail",
           "password": "Heslo"
         }
       },
       "reauth_confirm": {
         "title": "Přihlásit se k BookBeat",
-        "description": "Přihlaste se pomocí německého účtu BookBeat a přidejte všechny profily. Home Assistant uloží relaci a zahodí heslo.",
+        "description": "Vyberte zemi, ve které jste si zaregistrovali účet BookBeat, a přihlaste se pro přidání všech profilů. Home Assistant uloží relaci a heslo zahodí.",
         "data": {
+          "country": "Země účtu BookBeat",
           "email": "E-mail",
           "password": "Heslo"
         }

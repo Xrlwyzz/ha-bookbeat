@@ -3,12 +3,12 @@ from datetime import timedelta
 import logging
 
 from homeassistant.util import dt as dt_util
-from homeassistant.const import Platform
+from homeassistant.const import CONF_COUNTRY, Platform
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .client import BookBeat, BookBeatError, LoginRequired
+from .client import LEGACY_COUNTRY, BookBeat, BookBeatError, LoginRequired
 from .details import Details
 
 DOMAIN = "bookbeat"
@@ -16,7 +16,10 @@ PLATFORMS = [Platform.SENSOR]
 
 
 async def async_setup_entry(hass, entry):
-    client = BookBeat(async_get_clientsession(hass), entry.data["tokens"])
+    client = BookBeat(
+        async_get_clientsession(hass), entry.data["tokens"],
+        country=entry.data.get(CONF_COUNTRY, LEGACY_COUNTRY),
+    )
     details = Details(client)
 
     async def update():

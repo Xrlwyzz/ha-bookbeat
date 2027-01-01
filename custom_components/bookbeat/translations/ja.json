@@ -3,16 +3,18 @@
     "step": {
       "user": {
         "title": "BookBeat にログイン",
-        "description": "ドイツの BookBeat アカウントでログインすると、すべてのプロフィールが追加されます。Home Assistant はセッションを保存し、パスワードを破棄します。",
+        "description": "BookBeat アカウントの登録国を選択し、ログインしてすべてのプロフィールを追加してください。Home Assistant はセッションを保存し、パスワードを破棄します。",
         "data": {
+          "country": "BookBeat アカウントの登録国",
           "email": "メールアドレス",
           "password": "パスワード"
         }
       },
       "reauth_confirm": {
         "title": "BookBeat にログイン",
-        "description": "ドイツの BookBeat アカウントでログインすると、すべてのプロフィールが追加されます。Home Assistant はセッションを保存し、パスワードを破棄します。",
+        "description": "BookBeat アカウントの登録国を選択し、ログインしてすべてのプロフィールを追加してください。Home Assistant はセッションを保存し、パスワードを破棄します。",
         "data": {
+          "country": "BookBeat アカウントの登録国",
           "email": "メールアドレス",
           "password": "パスワード"
         }

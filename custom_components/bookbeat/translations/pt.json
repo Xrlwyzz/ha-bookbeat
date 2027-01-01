@@ -3,16 +3,18 @@
     "step": {
       "user": {
         "title": "Iniciar sessão no BookBeat",
-        "description": "Inicie sessão com a sua conta alemã do BookBeat para adicionar todos os perfis. O Home Assistant guarda a sessão e descarta a palavra-passe.",
+        "description": "Selecione o país onde registou a sua conta BookBeat e inicie sessão para adicionar todos os perfis. O Home Assistant guarda a sessão e descarta a palavra-passe.",
         "data": {
+          "country": "País da conta BookBeat",
           "email": "E-mail",
           "password": "Palavra-passe"
         }
       },
       "reauth_confirm": {
         "title": "Iniciar sessão no BookBeat",
-        "description": "Inicie sessão com a sua conta alemã do BookBeat para adicionar todos os perfis. O Home Assistant guarda a sessão e descarta a palavra-passe.",
+        "description": "Selecione o país onde registou a sua conta BookBeat e inicie sessão para adicionar todos os perfis. O Home Assistant guarda a sessão e descarta a palavra-passe.",
         "data": {
+          "country": "País da conta BookBeat",
           "email": "E-mail",
           "password": "Palavra-passe"
         }

@@ -3,16 +3,18 @@
     "step": {
       "user": {
         "title": "Kirjaudu BookBeatiin",
-        "description": "Lisää kaikki profiilit kirjautumalla saksalaisella BookBeat-tililläsi. Home Assistant tallentaa istunnon ja poistaa salasanan.",
+        "description": "Valitse maa, jossa rekisteröit BookBeat-tilisi, ja kirjaudu sisään lisätäksesi kaikki profiilit. Home Assistant tallentaa istunnon ja poistaa salasanan.",
         "data": {
+          "country": "BookBeat-tilin maa",
           "email": "Sähköposti",
           "password": "Salasana"
         }
       },
       "reauth_confirm": {
         "title": "Kirjaudu BookBeatiin",
-        "description": "Lisää kaikki profiilit kirjautumalla saksalaisella BookBeat-tililläsi. Home Assistant tallentaa istunnon ja poistaa salasanan.",
+        "description": "Valitse maa, jossa rekisteröit BookBeat-tilisi, ja kirjaudu sisään lisätäksesi kaikki profiilit. Home Assistant tallentaa istunnon ja poistaa salasanan.",
         "data": {
+          "country": "BookBeat-tilin maa",
           "email": "Sähköposti",
           "password": "Salasana"
         }

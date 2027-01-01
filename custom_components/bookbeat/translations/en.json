@@ -3,16 +3,18 @@
     "step": {
       "user": {
         "title": "Sign in to BookBeat",
-        "description": "Sign in with your German BookBeat account to add all profiles. Home Assistant stores the session and discards your password.",
+        "description": "Choose the country where you registered your BookBeat account and sign in to add all profiles. Home Assistant stores the session and discards your password.",
         "data": {
+          "country": "BookBeat account country",
           "email": "Email",
           "password": "Password"
         }
       },
       "reauth_confirm": {
         "title": "Sign in to BookBeat",
-        "description": "Sign in with your German BookBeat account to add all profiles. Home Assistant stores the session and discards your password.",
+        "description": "Choose the country where you registered your BookBeat account and sign in to add all profiles. Home Assistant stores the session and discards your password.",
         "data": {
+          "country": "BookBeat account country",
           "email": "Email",
           "password": "Password"
         }

@@ -5,11 +5,32 @@
 [![Validierung](https://github.com/Xrlwyzz/ha-bookbeat/actions/workflows/validate.yml/badge.svg)](https://github.com/Xrlwyzz/ha-bookbeat/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/Xrlwyzz/ha-bookbeat)](https://github.com/Xrlwyzz/ha-bookbeat/releases/latest)
 
-Inoffizielle Integration für die deutsche [BookBeat-Kontoseite](https://www.bookbeat.com/de/account/consumption). Sie liest das gemeinsame Konto und alle Profile. Sie löst keine Benachrichtigungen aus und ändert weder Vertrag noch Wiedergabe. Änderungen an der Website können Anpassungen erfordern.
+Inoffizielle Integration für [BookBeat](https://www.bookbeat.com/market). Sie liest das gemeinsame Konto und alle Profile. Sie löst keine Benachrichtigungen aus und ändert weder Vertrag noch Wiedergabe. Änderungen an der Website können Anpassungen erfordern.
 
-## Sprachen und Update auf 1.2
+## Kontoland ab Version 1.3
 
-Anmeldung, Fehlermeldungen, Sensornamen, Attribute und Statusmeldungen sind in 18 Sprachen verfügbar. Deutsch, Englisch, Französisch, Spanisch, Italienisch, Niederländisch, Portugiesisch (Portugal und Brasilien), Schwedisch, Dänisch, Norwegisch (Bokmål), Finnisch, Polnisch, Tschechisch, Türkisch, Russisch, Ukrainisch, vereinfachtes Chinesisch und Japanisch sind enthalten. Home Assistant verwendet für gemeinsam genutzte Namen die Systemsprache. BookBeat liefert Tarifnamen, Profilnamen und Buchtitel im Original. Die Anmeldung setzt weiterhin ein deutsches Konto voraus.
+Wähle bei der Anmeldung das Land aus, in dem das BookBeat-Konto registriert wurde. Die Systemeinstellung von Home Assistant dient nur als Vorschlag. Sprache und Kontoland sind unabhängig voneinander. Pro HA-Installation lässt sich ein Konto mit allen zugehörigen Profilen einrichten.
+
+Alle 30 Länder der [BookBeat-Länderauswahl](https://www.bookbeat.com/market) stehen zur Verfügung. Die Integration zeigt den von BookBeat gemeldeten Betrag in der Währung des gewählten Marktes an. Sie rechnet keine Preise um.
+
+| Währung | Land des Kontos |
+| --- | --- |
+| EUR | Belgien, Bulgarien, Deutschland, Estland, Finnland, Frankreich, Griechenland, Irland, Italien, Kroatien, Lettland, Litauen, Luxemburg, Malta, Niederlande, Österreich, Portugal, Rumänien, Slowakei, Slowenien, Spanien, Ungarn, Zypern |
+| CHF | Schweiz |
+| CZK | Tschechien |
+| DKK | Dänemark |
+| GBP | Vereinigtes Königreich |
+| NOK | Norwegen |
+| PLN | Polen |
+| SEK | Schweden |
+
+**Bestehende Einträge** verwenden weiterhin Deutschland, auch wenn Home Assistant auf ein anderes Land eingestellt ist. Bei einer erneuten Anmeldung ist das zuletzt verwendete Kontoland vorausgewählt. Entitäts-IDs und Statistiken bleiben erhalten.
+
+Die öffentlichen Anmeldeseiten wurden für alle 30 Länder geprüft. Die vollständige Abfrage wurde mit einem deutschen Konto geprüft. Für die übrigen Länder wurden die Anfragen mit simulierten Antworten getestet. Abweichende Tarife oder Anmeldeverfahren können einzelne Funktionen einschränken.
+
+## Sprachen und Update von Version 1.1
+
+Anmeldung, Fehlermeldungen, Sensornamen, Attribute und Statusmeldungen sind in 18 Sprachen verfügbar. Deutsch, Englisch, Französisch, Spanisch, Italienisch, Niederländisch, Portugiesisch (Portugal und Brasilien), Schwedisch, Dänisch, Norwegisch (Bokmål), Finnisch, Polnisch, Tschechisch, Türkisch, Russisch, Ukrainisch, vereinfachtes Chinesisch und Japanisch sind enthalten. Home Assistant verwendet für gemeinsam genutzte Namen die Systemsprache. BookBeat liefert Tarifnamen, Profilnamen und Buchtitel im Original.
 
 Bestehende Entitäts-IDs und Attributschlüssel bleiben erhalten. Wer Rohwerte in Automationen oder Vorlagen vergleicht, sollte die Bedingungen anpassen.
 
@@ -25,14 +46,14 @@ Für die lokalisierte Anzeige von Statuswerten in Vorlagen eignet sich `state_tr
 
 [![BookBeat in Home Assistant öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Xrlwyzz&repository=ha-bookbeat&category=integration)
 
-Voraussetzungen sind Home Assistant ab 2026.3 und ein deutsches BookBeat-Konto mit E-Mail-Adresse und Passwort. Getestet mit Home Assistant Core 2026.12.4. Die Integration benötigt eine Internetverbindung.
+Voraussetzungen sind Home Assistant ab 2026.3 und ein BookBeat-Konto aus einem der oben genannten Länder mit E-Mail-Adresse und Passwort. Getestet mit Home Assistant Core 2026.12.4. Die Integration benötigt eine Internetverbindung.
 
 Öffne den Installationslink oben oder füge das Repository selbst hinzu.
 
 1. **Ab Home Assistant 2026.11** unter **Einstellungen → Marketplace → Über Link hinzufügen** die URL `https://github.com/Xrlwyzz/ha-bookbeat` eintragen. Falls nötig, zuerst GitHub verbinden.
 2. **Mit HACS bis Home Assistant 2026.10** stattdessen [BookBeat in HACS öffnen](https://my.home-assistant.io/redirect/hacs_repository/?owner=Xrlwyzz&repository=ha-bookbeat&category=integration) oder unter **HACS → ⋮ → Benutzerdefinierte Repositories** dieselbe URL eintragen und **Integration** auswählen.
 3. **BookBeat** öffnen, die neueste stabile Version installieren und Home Assistant Core neu starten.
-4. [BookBeat einrichten](https://my.home-assistant.io/redirect/config_flow_start/?domain=bookbeat) oder unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach **BookBeat** suchen. Einmal mit dem gemeinsamen Konto anmelden. Die Profile erscheinen automatisch.
+4. [BookBeat einrichten](https://my.home-assistant.io/redirect/config_flow_start/?domain=bookbeat) oder unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach **BookBeat** suchen. Kontoland prüfen und einmal mit dem gemeinsamen Konto anmelden. Die Profile erscheinen automatisch.
 
 **Updates** erscheinen nach der Installation über Marketplace oder HACS in Home Assistant. Die angebotene Version installieren und Core neu starten. Wer zuvor manuell installiert hat, sollte zuerst eine Sicherung anlegen und den bestehenden BookBeat-Konfigurationseintrag behalten. Lokale Änderungen am Integrationsordner können beim Wechsel überschrieben werden.
 
@@ -53,7 +74,7 @@ Beim Update bleiben die IDs der bisherigen Restzeitsensoren und ihre Attribute e
 
 ## Gemeinsames Konto und Verlauf
 
-Tarif, Abo-Verlängerungsstatus, nächste Zahlung und Gesamtbetrag in EUR werden einmal je Konto angezeigt. Das Ende des bezahlten Zeitraums ist kein Zahlungsnachweis. Ein fehlender Betrag wird nicht als null ausgegeben.
+Tarif, Abo-Verlängerungsstatus, nächste Zahlung und Gesamtbetrag in der jeweiligen Abrechnungswährung werden einmal je Konto angezeigt. Das Ende des bezahlten Zeitraums ist kein Zahlungsnachweis. Ein fehlender Betrag wird nicht als null ausgegeben.
 
 Die Stunden werden alle 15 Minuten aktualisiert. Die Vertragsdaten werden bis zu zwei Stunden zwischengespeichert, die Buchtitel für den laufenden Zeitraum. Bei einem Ausfall der Zusatzabfragen bleiben die Restzeiten nutzbar. Fehlende Buchmetadaten erhalten einen nummerierten Platzhalter.
 

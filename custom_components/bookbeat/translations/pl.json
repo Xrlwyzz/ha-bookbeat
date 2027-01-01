@@ -3,16 +3,18 @@
     "step": {
       "user": {
         "title": "Zaloguj się do BookBeat",
-        "description": "Zaloguj się na niemieckie konto BookBeat, aby dodać wszystkie profile. Home Assistant zapisuje sesję i usuwa hasło.",
+        "description": "Wybierz kraj rejestracji konta BookBeat i zaloguj się, aby dodać wszystkie profile. Home Assistant zapisuje sesję i nie przechowuje hasła.",
         "data": {
+          "country": "Kraj konta BookBeat",
           "email": "Adres e-mail",
           "password": "Hasło"
         }
       },
       "reauth_confirm": {
         "title": "Zaloguj się do BookBeat",
-        "description": "Zaloguj się na niemieckie konto BookBeat, aby dodać wszystkie profile. Home Assistant zapisuje sesję i usuwa hasło.",
+        "description": "Wybierz kraj rejestracji konta BookBeat i zaloguj się, aby dodać wszystkie profile. Home Assistant zapisuje sesję i nie przechowuje hasła.",
         "data": {
+          "country": "Kraj konta BookBeat",
           "email": "Adres e-mail",
           "password": "Hasło"
         }

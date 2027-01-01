@@ -2,7 +2,7 @@
 from datetime import datetime, time
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorStateClass
-from homeassistant.const import PERCENTAGE, UnitOfTime
+from homeassistant.const import CONF_COUNTRY, PERCENTAGE, UnitOfTime
 from homeassistant.core import callback
 from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.translation import async_get_translations
@@ -10,6 +10,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import dt as dt_util
 
 from . import DOMAIN
+from .client import CURRENCIES, LEGACY_COUNTRY
 
 DURATION = SensorDeviceClass.DURATION
 DATE = SensorDeviceClass.DATE
@@ -49,7 +50,7 @@ ACCOUNT = {
     "tariff": ("ticket-outline", None, None, None, lambda r: r.account.tariff),
     "status": ("calendar-sync", SensorDeviceClass.ENUM, None, None, lambda r: r.account.status),
     "payment": ("calendar-month", DATE, None, None, lambda r: r.account.payment),
-    "price": ("cash", SensorDeviceClass.MONETARY, "EUR", None, lambda r: r.account.price),
+    "price": ("cash", SensorDeviceClass.MONETARY, None, None, lambda r: r.account.price),
 }
 
 
@@ -86,6 +87,8 @@ class BookBeatSensor(CoordinatorEntity, SensorEntity):
         self.kind = kind
         self.labels = labels
         icon, device_class, unit, statistics, self.read = definition
+        if kind == "price":
+            unit = CURRENCIES[coordinator.config_entry.data.get(CONF_COUNTRY, LEGACY_COUNTRY)]
         self._attr_unique_id = f"{key or 'account'}_{kind}"
         if key:
             profile_name = coordinator.data[key].profile.name or labels.get("profile", "Profile")
@@ -105,7 +108,7 @@ class BookBeatSensor(CoordinatorEntity, SensorEntity):
         self._attr_device_class = device_class
         self._attr_native_unit_of_measurement = unit
         self._attr_state_class = statistics
-        if unit in (H, "EUR"):
+        if unit == H or kind == "price":
             self._attr_suggested_display_precision = 2
 
     @property

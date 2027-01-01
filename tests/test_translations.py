@@ -32,6 +32,11 @@ def paths(tree, prefix=""):
 
 
 class TranslationTests(unittest.TestCase):
+    def test_country_label_in_both_flows(self):
+        steps = read(TRANSLATIONS / "en.json")["config"]["step"]
+        for step in ("user", "reauth_confirm"):
+            self.assertIn("country", steps[step]["data"])
+
     def test_locales_match_english(self):
         expected = set(paths(read(TRANSLATIONS / "en.json")))
         locales = {path.stem for path in TRANSLATIONS.glob("*.json")}

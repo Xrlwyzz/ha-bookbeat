@@ -2,17 +2,26 @@
 import voluptuous as vol
 
 from homeassistant import config_entries
-from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
+from homeassistant.const import CONF_COUNTRY, CONF_EMAIL, CONF_PASSWORD
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from homeassistant.helpers.selector import TextSelector, TextSelectorConfig, TextSelectorType
+from homeassistant.helpers.selector import (
+    CountrySelector, CountrySelectorConfig, TextSelector, TextSelectorConfig, TextSelectorType,
+)
 
 from . import DOMAIN
-from .client import BookBeat, BookBeatError, LoginRequired, VerificationRequired
+from .client import (
+    CURRENCIES, LEGACY_COUNTRY, BookBeat, BookBeatError, LoginRequired, VerificationRequired,
+)
 
-SCHEMA = vol.Schema({
-    vol.Required(CONF_EMAIL): TextSelector(TextSelectorConfig(type=TextSelectorType.EMAIL)),
-    vol.Required(CONF_PASSWORD): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD)),
-})
+
+def sign_in_schema(country):
+    """Suggest the server country only if BookBeat offers that market."""
+    return vol.Schema({
+        vol.Required(CONF_COUNTRY, default=country if country in CURRENCIES else vol.UNDEFINED):
+            CountrySelector(CountrySelectorConfig(countries=sorted(CURRENCIES))),
+        vol.Required(CONF_EMAIL): TextSelector(TextSelectorConfig(type=TextSelectorType.EMAIL)),
+        vol.Required(CONF_PASSWORD): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD)),
+    })
 
 
 class BookBeatFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -31,8 +40,11 @@ class BookBeatFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     async def _sign_in(self, step, user_input):
         errors = {}
+        entry = self._get_reauth_entry() if step == "reauth_confirm" else None
+        country = entry.data.get(CONF_COUNTRY, LEGACY_COUNTRY) if entry else self.hass.config.country
         if user_input is not None:
-            client = BookBeat(async_get_clientsession(self.hass))
+            country = user_input[CONF_COUNTRY]
+            client = BookBeat(async_get_clientsession(self.hass), country=country)
             try:
                 await client.login(user_input[CONF_EMAIL], user_input[CONF_PASSWORD])
                 readings = await client.read()
@@ -43,13 +55,14 @@ class BookBeatFlow(config_entries.ConfigFlow, domain=DOMAIN):
             except BookBeatError:
                 errors["base"] = "cannot_connect"
             else:
-                data = {"tokens": dict(client.tokens), "profiles": list(readings)}
-                if step == "reauth_confirm":
-                    entry = self._get_reauth_entry()
+                data = {
+                    CONF_COUNTRY: country, "tokens": dict(client.tokens), "profiles": list(readings),
+                }
+                if entry is not None:
                     if not set(readings).intersection(entry.data["profiles"]):
                         return self.async_abort(reason="wrong_account")
                     return self.async_update_reload_and_abort(entry, data_updates=data)
                 await self.async_set_unique_id(DOMAIN)
                 self._abort_if_unique_id_configured()
                 return self.async_create_entry(title="BookBeat", data=data)
-        return self.async_show_form(step_id=step, data_schema=SCHEMA, errors=errors)
+        return self.async_show_form(step_id=step, data_schema=sign_in_schema(country), errors=errors)

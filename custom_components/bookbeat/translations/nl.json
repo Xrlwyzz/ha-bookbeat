@@ -3,16 +3,18 @@
     "step": {
       "user": {
         "title": "Inloggen bij BookBeat",
-        "description": "Log in met je Duitse BookBeat-account om alle profielen toe te voegen. Home Assistant bewaart de sessie en verwijdert het wachtwoord.",
+        "description": "Kies het land waar je je BookBeat-account hebt geregistreerd en meld je aan om alle profielen toe te voegen. Home Assistant bewaart de sessie en verwijdert het wachtwoord.",
         "data": {
+          "country": "Land van het BookBeat-account",
           "email": "E-mailadres",
           "password": "Wachtwoord"
         }
       },
       "reauth_confirm": {
         "title": "Inloggen bij BookBeat",
-        "description": "Log in met je Duitse BookBeat-account om alle profielen toe te voegen. Home Assistant bewaart de sessie en verwijdert het wachtwoord.",
+        "description": "Kies het land waar je je BookBeat-account hebt geregistreerd en meld je aan om alle profielen toe te voegen. Home Assistant bewaart de sessie en verwijdert het wachtwoord.",
         "data": {
+          "country": "Land van het BookBeat-account",
           "email": "E-mailadres",
           "password": "Wachtwoord"
         }

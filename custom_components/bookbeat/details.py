@@ -73,7 +73,7 @@ class Reading:
 
     @property
     def boundary(self):
-        """First day outside the paid period. PaidUntil is inclusive in DE."""
+        """Treat paidUntil as inclusive unless the next charge is on that date."""
         if not self.end:
             return None
         if self.account.payment == self.end:

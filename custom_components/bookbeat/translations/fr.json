@@ -3,16 +3,18 @@
     "step": {
       "user": {
         "title": "Se connecter à BookBeat",
-        "description": "Connectez-vous avec votre compte BookBeat allemand pour ajouter tous les profils. Home Assistant conserve la session et supprime le mot de passe.",
+        "description": "Sélectionnez le pays où vous avez créé votre compte BookBeat et connectez-vous pour ajouter tous les profils. Home Assistant conserve la session et ne garde pas votre mot de passe.",
         "data": {
+          "country": "Pays du compte BookBeat",
           "email": "Adresse e-mail",
           "password": "Mot de passe"
         }
       },
       "reauth_confirm": {
         "title": "Se connecter à BookBeat",
-        "description": "Connectez-vous avec votre compte BookBeat allemand pour ajouter tous les profils. Home Assistant conserve la session et supprime le mot de passe.",
+        "description": "Sélectionnez le pays où vous avez créé votre compte BookBeat et connectez-vous pour ajouter tous les profils. Home Assistant conserve la session et ne garde pas votre mot de passe.",
         "data": {
+          "country": "Pays du compte BookBeat",
           "email": "Adresse e-mail",
           "password": "Mot de passe"
         }

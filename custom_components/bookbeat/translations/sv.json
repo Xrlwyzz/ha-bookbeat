@@ -3,16 +3,18 @@
     "step": {
       "user": {
         "title": "Logga in på BookBeat",
-        "description": "Logga in med ditt tyska BookBeat-konto för att lägga till alla profiler. Home Assistant sparar sessionen och tar bort lösenordet.",
+        "description": "Välj landet där du registrerade ditt BookBeat-konto och logga in för att lägga till alla profiler. Home Assistant sparar sessionen och tar bort lösenordet.",
         "data": {
+          "country": "BookBeat-kontots land",
           "email": "E-postadress",
           "password": "Lösenord"
         }
       },
       "reauth_confirm": {
         "title": "Logga in på BookBeat",
-        "description": "Logga in med ditt tyska BookBeat-konto för att lägga till alla profiler. Home Assistant sparar sessionen och tar bort lösenordet.",
+        "description": "Välj landet där du registrerade ditt BookBeat-konto och logga in för att lägga till alla profiler. Home Assistant sparar sessionen och tar bort lösenordet.",
         "data": {
+          "country": "BookBeat-kontots land",
           "email": "E-postadress",
           "password": "Lösenord"
         }

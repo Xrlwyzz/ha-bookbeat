@@ -3,16 +3,18 @@
     "step": {
       "user": {
         "title": "Bei BookBeat anmelden",
-        "description": "Melde dich mit deinem deutschen BookBeat-Konto an, um alle Profile hinzuzufügen. Home Assistant speichert die Sitzung und verwirft das Passwort.",
+        "description": "Wähle das Land, in dem du dein BookBeat-Konto registriert hast. Melde dich an, um alle Profile hinzuzufügen. Home Assistant speichert die Sitzung und verwirft das Passwort.",
         "data": {
+          "country": "Land des BookBeat-Kontos",
           "email": "E-Mail",
           "password": "Passwort"
         }
       },
       "reauth_confirm": {
         "title": "Bei BookBeat anmelden",
-        "description": "Melde dich mit deinem deutschen BookBeat-Konto an, um alle Profile hinzuzufügen. Home Assistant speichert die Sitzung und verwirft das Passwort.",
+        "description": "Wähle das Land, in dem du dein BookBeat-Konto registriert hast. Melde dich an, um alle Profile hinzuzufügen. Home Assistant speichert die Sitzung und verwirft das Passwort.",
         "data": {
+          "country": "Land des BookBeat-Kontos",
           "email": "E-Mail",
           "password": "Passwort"
         }

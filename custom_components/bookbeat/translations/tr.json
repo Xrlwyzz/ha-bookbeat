@@ -3,16 +3,18 @@
     "step": {
       "user": {
         "title": "BookBeat’e giriş yap",
-        "description": "Tüm profilleri eklemek için Almanya’daki BookBeat hesabınızla giriş yapın. Home Assistant oturumu kaydeder ve parolayı siler.",
+        "description": "BookBeat hesabınızı oluşturduğunuz ülkeyi seçin ve tüm profilleri eklemek için oturum açın. Home Assistant oturumu kaydeder ve parolanızı saklamaz.",
         "data": {
+          "country": "BookBeat hesabının ülkesi",
           "email": "E-posta",
           "password": "Parola"
         }
       },
       "reauth_confirm": {
         "title": "BookBeat’e giriş yap",
-        "description": "Tüm profilleri eklemek için Almanya’daki BookBeat hesabınızla giriş yapın. Home Assistant oturumu kaydeder ve parolayı siler.",
+        "description": "BookBeat hesabınızı oluşturduğunuz ülkeyi seçin ve tüm profilleri eklemek için oturum açın. Home Assistant oturumu kaydeder ve parolanızı saklamaz.",
         "data": {
+          "country": "BookBeat hesabının ülkesi",
           "email": "E-posta",
           "password": "Parola"
         }
